@@ -1,117 +1,152 @@
 # TalentMatch
 
-Plateforme d'aide au recrutement qui met en correspondance des **candidats** et des
-**offres d'emploi** à partir de leurs **compétences**, en s'appuyant sur une base de
-données graphe Neo4j.
+**TalentMatch** est une plateforme d'aide au recrutement. Elle met en relation des candidats et des offres d'emploi à partir de leurs compétences et de leur niveau de maîtrise.
 
-## 1. Objectif
+Le projet repose sur **Neo4j** pour stocker les données sous forme de graphe, **FastAPI** pour exposer une API REST et **Streamlit** pour l'interface web.
 
-Pour une offre donnée, TalentMatch classe tous les candidats selon leur degré de
-correspondance avec les compétences requises (et leur niveau de maîtrise), puis
-détaille pour chaque candidat les compétences satisfaites, à renforcer et absentes.
-L'application permet aussi de gérer (CRUD) les candidats et les offres.
+## 1. Objectif du projet
+
+TalentMatch aide les recruteurs à repérer les candidats qui correspondent le mieux à une offre d'emploi.
+
+Pour chaque offre, l'application compare les compétences demandées à celles des candidats et calcule un score de correspondance. Elle affiche ensuite un classement, avec pour chaque candidat les compétences maîtrisées, celles à renforcer et celles qui manquent.
+
+La plateforme permet aussi de gérer les candidats et les offres (création, consultation, modification et suppression).
 
 ## 2. Architecture
 
-```
-Navigateur ──► Streamlit (streamlit_app.py, port 8501)
-                   │  HTTP / JSON (requests)
-                   ▼
-               FastAPI (app/main.py, port 8000)
-                   │  Bolt (pilote neo4j)
-                   ▼
-               Neo4j (ports 7474 HTTP / 7687 Bolt)
+```text
+   Navigateur
+       |
+       | HTTP
+       v
++------------------------------+
+| Streamlit                    |
+| streamlit_app.py, port 8501  |
++------------------------------+
+       |
+       | HTTP / JSON (requests)
+       v
++------------------------------+        +------------------------------+
+| FastAPI                      |        | Scripts Python               |
+| app/main.py, port 8000       |        | scripts/*.py                 |
++------------------------------+        +------------------------------+
+       |                                       |
+       | Bolt (pilote Neo4j)                   | Bolt (pilote Neo4j)
+       v                                       |
++------------------------------+               |
+| Neo4j                        | <-------------+
+| port 7687 (Bolt)             |
+| port 7474 (HTTP, Browser)    |
++------------------------------+
 ```
 
-- `app/config.py` : configuration commune de la connexion Neo4j (lue dans `.env`).
-- `app/main.py` : API REST (CRUD, recherches, matching).
-- `streamlit_app.py` : interface web ; elle n'accède jamais directement à Neo4j.
-- `scripts/` : scripts en ligne de commande (génération, import, matching en console).
+Rôle de chaque partie :
 
-## 3. Technologies
+- `app/config.py` : configuration commune de la connexion à Neo4j, chargée depuis le fichier `.env`. L'API et les scripts l'utilisent.
+- `app/main.py` : API REST qui gère les candidats, les offres, les recherches et le matching.
+- `streamlit_app.py` : interface web du recruteur. Elle passe toujours par l'API et ne se connecte jamais directement à Neo4j.
+- `scripts/` : scripts Python pour générer, importer, exporter, reconstruire et analyser les données.
+
+## 3. Technologies utilisées
 
 | Composant | Rôle | Versions validées |
 |---|---|---|
-| Python | Langage | 3.10 |
-| FastAPI + Uvicorn | API REST | 0.115 → 0.162 / 0.30 → 0.54 |
-| Pydantic | Validation des données | 2.7 → 2.14 |
-| Streamlit | Interface web | 1.50 → 1.65 |
-| Requests | Appels HTTP de l'interface vers l'API | 2.31 → 2.34 |
-| Neo4j (pilote Python) | Accès à la base | 5.20 → 6.4 |
-| python-dotenv | Chargement de `.env` | 1.0 → 1.2 |
-| Neo4j (serveur) | Base de données graphe | 2026.10 |
+| Python | Langage de programmation | 3.10 |
+| FastAPI et Uvicorn | API REST | FastAPI 0.115 à 0.162, Uvicorn 0.30 à 0.54 |
+| Pydantic | Validation des données | 2.7 à 2.14 |
+| Streamlit | Interface web | 1.50 à 1.65 |
+| Requests | Appels de Streamlit vers FastAPI | 2.31 à 2.34 |
+| Neo4j (pilote Python) | Connexion à la base de données | 5.20 à 6.4 |
+| python-dotenv | Chargement des variables d'environnement | 1.0 à 1.2 |
+| Neo4j (serveur) | Base de données graphe | 2026.10, avec Java 21 |
 
 ## 4. Modèle de données Neo4j
 
-**Nœuds**
+Le graphe contient quatre types de nœuds : `Candidat`, `Competence`, `Offre` et `Metier`.
 
-| Label | Propriétés principales |
+### Nœuds
+
+| Label | Propriétés |
 |---|---|
 | `Candidat` | `idCandidat`, `nom`, `prenom`, `email`, `ville`, `anneesExperience`, `niveauEtude` |
-| `Competence` | `nom` |
+| `Competence` | `idCompetence`, `nom`, `categorie`, `description` |
 | `Offre` | `idOffre`, `titre`, `entreprise`, `ville`, `typeContrat`, `description` |
-| `Metier` | `idMetier`, `nom` |
+| `Metier` | `idMetier`, `nom`, `domaine`, `description` |
 
-**Relations**
+### Relations
 
 | Relation | Propriété | Signification |
 |---|---|---|
-| `(Candidat)-[:POSSEDE]->(Competence)` | `niveau` | Compétence du candidat et son niveau (`Débutant`, `Intermédiaire`, `Avancé`) |
-| `(Offre)-[:REQUIERT]->(Competence)` | `niveauRequis` | Compétence exigée par l'offre et niveau requis |
-| `(Candidat)-[:EXERCE]->(Metier)` | `score` | Métier(s) exercé(s) par le candidat |
-| `(Offre)-[:CONCERNE]->(Metier)` | — | Métier auquel appartient l'offre (un par offre) |
+| `(Candidat)-[:POSSEDE]->(Competence)` | `niveau` | Compétence du candidat et niveau de maîtrise (`Débutant`, `Intermédiaire`, `Avancé`) |
+| `(Offre)-[:REQUIERT]->(Competence)` | `niveauRequis` | Compétence demandée par l'offre et niveau attendu |
+| `(Candidat)-[:EXERCE]->(Metier)` | `score` | Métier exercé par le candidat (un candidat peut en avoir plusieurs) |
+| `(Offre)-[:CONCERNE]->(Metier)` | Pas de propriété | Métier de l'offre (un seul par offre) |
 
-Le métier de l'**offre** (`CONCERNE`) et les métiers **exercés par le candidat**
-(`EXERCE`) sont deux informations distinctes et sont affichés séparément.
+Le métier d'une offre (`CONCERNE`) et les métiers exercés par un candidat (`EXERCE`) sont deux informations indépendantes. L'application les affiche séparément.
 
 ### Convention de `EXERCE.score`
 
-Constat établi sur les données actuelles (219 relations, scores entiers de 1 à 4) :
+Dans les données actuelles, les 219 relations `EXERCE` ont un score entier compris entre 1 et 4. La convention observée est la suivante :
 
-- `score` = nombre de compétences du candidat qui sont requises par **au moins une
-  offre** liée à ce métier (via `CONCERNE` puis `REQUIERT`) ;
-- les relations `EXERCE` relient chaque candidat aux métiers pour lesquels ce score
-  est **maximal** (ex æquo compris) — vérifié pour 99 candidats sur 100 ; le candidat
-  `CAND100` n'a aucune relation `EXERCE`.
+- `score` est le nombre de compétences du candidat demandées par au moins une offre liée à ce métier (via `CONCERNE`, puis `REQUIERT`).
+- Chaque candidat est relié aux métiers pour lesquels ce score est le plus élevé, ex æquo compris.
 
-Ce score est **indépendant** du score de correspondance avec une offre : le matching
-ne l'utilise pas.
+Cette règle a été observée sur 99 candidats sur 100. Le centième, `CAND100`, n'a aucune relation `EXERCE`.
+
+Ce score n'a rien à voir avec le score de matching d'une offre : l'algorithme de correspondance ne l'utilise pas.
 
 Règles en vigueur :
-- les 219 relations existantes et leurs scores sont conservés tels quels ; aucun
-  script ne les recalcule (la reconstruction § 8 les recopie à l'identique) ;
-- `CAND100` reste sans métier ;
-- les formulaires permettent de saisir le score **manuellement** (entier facultatif),
-  sans contrôler qu'il respecte la convention ci-dessus. Une modification qui ne
-  transmet pas de score conserve le score existant.
 
-**Amélioration future** (non réalisée) : proposer ou contrôler le score selon la
-convention lors de la saisie, ou le calculer, après validation de la règle métier.
+- Les 219 relations existantes et leurs scores sont conservés tels quels. Aucun script ne les recalcule.
+- La reconstruction décrite à la section 8 recopie ces relations et leurs scores à l'identique.
+- `CAND100` reste sans métier.
+- Les formulaires permettent de saisir un score entier facultatif, sans vérifier qu'il respecte la convention ci-dessus.
+- Une modification qui ne transmet pas de nouveau score conserve le score existant.
+
+**Amélioration envisagée :** proposer ou contrôler ce score lors de la saisie, voire le calculer automatiquement, une fois la règle métier validée.
 
 ## 5. Fonctionnement du matching
 
-Pour une offre, chaque compétence requise est comparée au niveau du candidat :
+Le matching compare les compétences demandées par une offre à celles de chaque candidat, en tenant compte du niveau de maîtrise.
 
-| Niveau du candidat \ requis | Débutant | Intermédiaire | Avancé |
+Grille de satisfaction :
+
+| Niveau du candidat / niveau requis | Débutant | Intermédiaire | Avancé |
 |---|---|---|---|
 | Absent | 0 | 0 | 0 |
 | Débutant | 1 | 0,5 | 0,25 |
 | Intermédiaire | 1 | 1 | 0,5 |
 | Avancé | 1 | 1 | 1 |
 
-**Score de correspondance** = moyenne des satisfactions sur les compétences requises
-× 100, arrondie à 2 décimales. Les candidats sont classés par score décroissant ; à
-score égal, par identifiant de candidat (classement déterministe).
-Chaque compétence requise est rangée en : satisfaite (1), niveau insuffisant (entre 0
-et 1, « à renforcer ») ou manquante (absente du profil).
+**Score de correspondance :** moyenne des satisfactions sur toutes les compétences requises, multipliée par 100 et arrondie à deux décimales.
 
-Le même algorithme est utilisé par l'API (`GET /matching/{id_offre}`) et par le script
-console `scripts/matching_engine.py`.
+Les candidats sont classés du score le plus élevé au plus faible. À score égal, ils sont départagés par leur identifiant, ce qui donne un ordre stable et reproductible.
+
+Chaque compétence demandée est rangée dans l'une de ces trois catégories :
+
+- **Satisfaite :** le candidat a le niveau requis ou un niveau supérieur.
+- **À renforcer :** le candidat a la compétence, mais à un niveau insuffisant.
+- **Manquante :** la compétence n'apparaît pas dans son profil.
+
+L'API (`GET /matching/{id_offre}`) et le script `scripts/matching_engine.py` utilisent le même algorithme et donnent donc les mêmes résultats.
 
 ## 6. Installation
 
-Prérequis : Ubuntu (ou WSL Ubuntu), Python 3.10+, Neo4j installé comme service
-systemd (`neo4j`).
+Prérequis :
+
+- Ubuntu, ou Ubuntu sous WSL.
+- Python 3.10 ou plus récent.
+- Neo4j installé comme service systemd (`neo4j`).
+- Java 21 pour Neo4j. Si une autre version de Java est la version par défaut du système (par exemple Java 11 pour une autre application), définissez `JAVA_HOME` pour le seul service Neo4j avec un override systemd, sans changer la version par défaut :
+
+```bash
+sudo mkdir -p /etc/systemd/system/neo4j.service.d
+printf '[Service]\nEnvironment="JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64"\n' | sudo tee /etc/systemd/system/neo4j.service.d/java21.conf
+sudo systemctl daemon-reload
+sudo systemctl restart neo4j
+```
+
+Depuis le répertoire du projet, créez l'environnement virtuel et installez les dépendances :
 
 ```bash
 python3 -m venv .venv
@@ -120,152 +155,190 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-## 7. Configuration (`.env`)
+## 7. Configuration de la connexion Neo4j
 
-Les identifiants Neo4j ne sont **jamais** écrits dans le code. Ils sont lus dans les
-variables d'environnement `NEO4J_URI`, `NEO4J_USER` et `NEO4J_PASSWORD`, chargées
-depuis le fichier `.env` à la racine du projet par `app/config.py`.
+Les identifiants Neo4j ne figurent jamais dans le code. L'application lit trois variables d'environnement :
+
+- `NEO4J_URI` : adresse de la base.
+- `NEO4J_USER` : nom d'utilisateur.
+- `NEO4J_PASSWORD` : mot de passe.
+
+`app/config.py` les charge depuis le fichier `.env` situé à la racine du projet. Pour le créer :
 
 ```bash
 cp .env.example .env
 chmod 600 .env
-# puis éditer .env et renseigner le vrai mot de passe
 ```
 
-- Les variables déjà définies dans l'environnement du système sont **prioritaires**
-  sur celles de `.env`.
-- Si une variable manque, l'API, les scripts et `start.sh` s'arrêtent avec un message
-  d'erreur explicite indiquant les variables manquantes.
-- `.env` est ignoré par Git ; seul `.env.example` (valeurs fictives) est versionné.
+Renseignez ensuite les vraies informations de connexion dans `.env`.
 
-## 8. Données : reconstruire une nouvelle base Neo4j
+À savoir :
 
-### 8.1 Méthode recommandée : export complet du graphe
+- Une variable déjà définie dans l'environnement système est prioritaire sur le fichier `.env`.
+- Si une variable obligatoire manque, l'API, les scripts et `start.sh` s'arrêtent avec un message qui indique laquelle.
+- `.env` est ignoré par Git. Seul `.env.example`, qui contient des valeurs fictives, est versionné.
 
-`data/graph_export.json` contient **l'intégralité** du graphe de référence, avec toutes
-les propriétés :
+## 8. Gestion des données Neo4j
 
-| Élément | Nombre | Identifiant |
+Cette section explique comment reconstruire une base à partir des données du projet, vérifier son contenu et utiliser les scripts de génération.
+
+### 8.1. Reconstruire une base à partir de l'export complet
+
+`data/graph_export.json` contient tout le graphe de référence : nœuds, relations et propriétés.
+
+| Nœud | Nombre | Identifiant |
 |---|---|---|
-| `Competence` (nom, catégorie, description) | 50 | `idCompetence` (`COMP001`…) |
-| `Metier` (nom, domaine, description) | 10 | `idMetier` (`MET001`…) |
+| `Competence` | 50 | `idCompetence` (`COMP001`...) |
+| `Metier` | 10 | `idMetier` (`MET001`...) |
 | `Candidat` | 100 | `idCandidat` |
-| `Offre` (dont la description) | 30 | `idOffre` |
-| `POSSEDE` (`niveau`) | 630 | — |
-| `REQUIERT` (`niveauRequis`) | 142 | — |
-| `EXERCE` (`score`, entier) | 219 | — |
-| `CONCERNE` | 30 | — |
+| `Offre` | 30 | `idOffre` |
 
-Le fichier contient aussi les comptes et une empreinte SHA-256 du contenu.
-Reconstruire depuis cet export redonne **exactement** les données du fichier, donc
-les mêmes scores et le même classement de matching. Les scripts d'import aléatoires
-(§ 8.3) ne le permettent pas.
+| Relation | Nombre | Propriété |
+|---|---|---|
+| `POSSEDE` | 630 | `niveau` |
+| `REQUIERT` | 142 | `niveauRequis` |
+| `EXERCE` | 219 | `score` (entier) |
+| `CONCERNE` | 30 | Pas de propriété |
 
-**Données anonymisées.** Toutes les données sont fictives. Dans la version publiée,
-le candidat `CAND100` a été anonymisé : prénom « Candidat », nom « CAND100 »,
-e-mail `cand100@example.com`, ville « Non renseignée » (voir `meta.anonymisation`).
-Son identifiant, ses compétences, ses relations, ses scores `EXERCE` et ses
-résultats de matching sont inchangés. Une base d'origine qui contiendrait d'autres
-valeurs pour ces quatre propriétés sera donc signalée par `--verifier` comme
-différente sur ce seul nœud.
+Le fichier contient aussi ces comptes et une empreinte SHA-256 qui permet de vérifier son intégrité.
 
-**Étapes**
+Une base reconstruite depuis cet export contient exactement les mêmes données, donc les mêmes scores et le même classement de matching. Les scripts de génération aléatoire de la section 8.3 ne le garantissent pas.
 
-1. Installer Neo4j, démarrer une base **vide** et définir le mot de passe de
-   l'utilisateur `neo4j`.
-2. Configurer `.env` (§ 7) pour **cette** base.
-3. Vérifier, puis reconstruire (depuis la racine du projet, environnement activé) :
+**Données anonymisées**
 
-   ```bash
-   python scripts/rebuild_graph.py --cible bolt://localhost:7687 --verifier  # lecture seule : écarts éventuels
-   python scripts/rebuild_graph.py --cible bolt://localhost:7687             # reconstruction
-   ```
+Les données publiées forment un jeu de démonstration. Le candidat `CAND100` a été anonymisé dans les deux fichiers JSON, `data/graph_export.json` et `data/candidates.json` :
 
-   `--cible` doit être **identique** à `NEO4J_URI` : c'est la confirmation explicite
-   de la base qui sera écrite.
+- Prénom : `Candidat`
+- Nom : `CAND100`
+- E-mail : `cand100@example.com`
+- Ville : `Non renseignée`
 
-Le script :
-- vérifie l'empreinte et la cohérence du fichier (identifiants uniques, extrémités des
-  relations présentes) **avant** de se connecter ;
-- crée les contraintes d'unicité (`IF NOT EXISTS`) : `Candidat.idCandidat`,
-  `Offre.idOffre`, `Metier.idMetier`, `Competence.idCompetence`, `Competence.nom` ;
-- importe nœuds et relations en **une seule transaction** avec `MERGE` sur les
-  identifiants (tout ou rien, sans doublon) ;
-- relit toute la base et la compare à l'export (nœuds, relations, propriétés,
-  empreinte) ; il n'affiche « SUCCÈS » que si tout est identique.
+L'export le signale dans `meta.anonymisation`. L'identifiant du candidat, ses compétences, ses relations, ses scores `EXERCE` et ses résultats de matching sont inchangés.
 
-Garde-fous :
-- une base **déjà identique** à l'export n'est pas réécrite (réexécution sans effet) ;
-- une base qui ne contient qu'une **partie identique** de l'export n'est complétée
-  qu'avec `--reprendre` ;
-- une base contenant **d'autres données ou des valeurs différentes** est refusée,
-  sans aucune écriture.
+Si une base d'origine contient d'autres valeurs pour ces quatre propriétés, `--verifier` signalera une différence sur ce seul nœud.
 
-**Mettre à jour l'export** depuis la base courante (lecture seule : transactions de
-lecture, Neo4j y refuse toute écriture) :
+**Étapes de reconstruction**
+
+1. Installez Neo4j, démarrez une base vide et définissez le mot de passe de l'utilisateur `neo4j`.
+2. Configurez `.env` pour cette base.
+3. Depuis la racine du projet, environnement virtuel activé, vérifiez d'abord la base :
 
 ```bash
-python scripts/export_graph.py   # écrit data/graph_export.json
+python scripts/rebuild_graph.py --cible bolt://localhost:7687 --verifier
 ```
 
-⚠️ Un nouvel export recopie les données **réelles** de la base, sans anonymisation.
-Avant de le versionner, vérifier qu'il ne contient aucune information personnelle
-(noms, e-mails, villes), et anonymiser au besoin.
+Cette commande travaille en lecture seule et liste les différences avec l'export.
 
-### 8.2 Contraintes d'unicité d'une base existante
+4. Lancez ensuite la reconstruction :
 
-`rebuild_graph.py` crée les cinq contraintes sur une base neuve. Sur une base existante,
-`--verifier` signale celles qui manquent (lecture seule). Avant de les ajouter, vérifier
-qu'il n'y a ni doublon ni valeur absente :
+```bash
+python scripts/rebuild_graph.py --cible bolt://localhost:7687
+```
+
+`--cible` doit être identique à `NEO4J_URI` : c'est la confirmation explicite de la base qui sera modifiée.
+
+**Fonctionnement du script**
+
+Avant toute écriture, le script vérifie l'export : empreinte, unicité des identifiants et présence des deux extrémités de chaque relation. Ensuite, il :
+
+- crée les contraintes d'unicité (`IF NOT EXISTS`) sur `Candidat.idCandidat`, `Offre.idOffre`, `Metier.idMetier`, `Competence.idCompetence` et `Competence.nom` ;
+- importe les nœuds et les relations en une seule transaction, avec `MERGE` sur les identifiants pour éviter les doublons ;
+- relit toute la base et la compare à l'export (nœuds, relations, propriétés et empreinte).
+
+Il n'affiche **SUCCÈS** que si tout est identique.
+
+**Garde-fous**
+
+- Une base déjà identique à l'export n'est pas réécrite.
+- Une base qui ne contient qu'une partie identique de l'export n'est complétée qu'avec l'option `--reprendre`.
+- Une base qui contient d'autres données ou des valeurs différentes est refusée, sans aucune écriture.
+
+**Mettre à jour l'export**
+
+Pour exporter le graphe de la base configurée :
+
+```bash
+python scripts/export_graph.py
+```
+
+Le script lit la base en lecture seule et met à jour `data/graph_export.json`.
+
+Attention : un nouvel export recopie les données réelles de la base, sans anonymisation. Avant de le versionner, vérifiez qu'il ne contient aucune information personnelle (noms, adresses e-mail, villes) et anonymisez-le si besoin.
+
+### 8.2. Contraintes d'unicité sur une base existante
+
+`rebuild_graph.py` crée les cinq contraintes d'unicité lors de la reconstruction d'une base neuve. Sur une base existante, `--verifier` signale celles qui manquent, sans rien modifier.
+
+Avant d'ajouter une contrainte, vérifiez qu'il n'y a ni doublon ni valeur manquante :
 
 ```cypher
 SHOW CONSTRAINTS;
-MATCH (c:Competence) WITH c.idCompetence AS v, count(*) AS n WHERE n > 1 RETURN v, n;
-MATCH (c:Competence) WITH c.nom AS v, count(*) AS n WHERE n > 1 RETURN v, n;
-MATCH (c:Competence) WHERE c.idCompetence IS NULL OR c.nom IS NULL RETURN count(c);
+
+MATCH (c:Competence)
+WITH c.idCompetence AS v, count(*) AS n
+WHERE n > 1
+RETURN v, n;
+
+MATCH (c:Competence)
+WITH c.nom AS v, count(*) AS n
+WHERE n > 1
+RETURN v, n;
+
+MATCH (c:Competence)
+WHERE c.idCompetence IS NULL OR c.nom IS NULL
+RETURN count(c);
 ```
 
-### 8.3 Scripts de génération d'origine
+### 8.3. Scripts de génération d'origine
 
-> ⚠️ Ces scripts écrivent dans la base. Ne les lancez pas sur une base déjà remplie :
-> ils utilisent des tirages aléatoires (niveaux de compétences, niveaux requis) et
-> modifieraient les données et donc les résultats du matching.
+Ces scripts génèrent un nouveau jeu de données de test.
 
-Ils ne créent ni les nœuds `Competence` et `Metier` (qui doivent préexister) ni les
-relations `EXERCE`. Ils restent fournis pour générer un **nouveau** jeu de données :
+**Attention : ils écrivent dans la base Neo4j. Ne les lancez pas sur une base déjà remplie.** Les niveaux des compétences et les niveaux requis sont tirés au hasard : les données et les résultats du matching changeraient.
+
+Ils ne créent ni les nœuds `Competence` et `Metier`, qui doivent déjà exister, ni les relations `EXERCE`.
 
 ```bash
-python scripts/generate_candidates.py      # (re)génère data/candidates.json — écrase le fichier existant
-python scripts/import_candidates.py        # importe les candidats et leurs compétences (niveaux aléatoires)
-python scripts/generate_import_offers.py   # génère et importe les offres (niveaux requis aléatoires)
+python scripts/generate_candidates.py
+python scripts/import_candidates.py
+python scripts/generate_import_offers.py
 ```
 
-Les données sont **fictives** : noms générés, adresses en `@example.com`.
+- `generate_candidates.py` génère `data/candidates.json` et écrase le fichier existant.
+- `import_candidates.py` importe les candidats et leurs compétences, avec des niveaux tirés au hasard.
+- `generate_import_offers.py` génère et importe les offres, avec des niveaux requis tirés au hasard.
 
-## 9. Démarrage
+Les données générées sont fictives : les noms sont générés automatiquement et les adresses e-mail utilisent le domaine `@example.com`.
+
+## 9. Démarrage de l'application
+
+Depuis la racine du projet :
 
 ```bash
 ./start.sh
 ```
 
-Le script :
-1. vérifie (et démarre si besoin) le service Neo4j, puis attend les ports 7474 et 7687 ;
-2. vérifie la configuration `.env`, puis démarre FastAPI si le port 8000 est libre ;
-3. démarre Streamlit si le port 8501 est libre ;
-4. contrôle que chaque service répond, y compris que l'API interroge bien Neo4j.
+Le script démarre les services dans l'ordre :
 
-Les services déjà démarrés sont réutilisés (pas de doublon). En cas d'échec, le script
-affiche l'erreur et les dernières lignes du journal (`api.log`, `streamlit.log`) et
-n'affiche jamais de message de succès.
+1. Il vérifie que Neo4j fonctionne. Si besoin, il démarre le service et attend que les ports 7474 et 7687 soient ouverts.
+2. Il vérifie la configuration `.env`, puis démarre FastAPI si le port 8000 est libre.
+3. Il démarre Streamlit si le port 8501 est libre.
+4. Il vérifie que chaque service répond et que l'API interroge bien Neo4j.
 
-Démarrage manuel équivalent :
+Les services déjà démarrés sont réutilisés, pour ne pas lancer plusieurs instances.
+
+En cas d'échec, le script indique le problème et affiche les dernières lignes de `api.log` et `streamlit.log`. Il n'annonce jamais de réussite si un service n'a pas démarré.
+
+**Démarrage manuel**
+
+Les services peuvent aussi être lancés séparément :
 
 ```bash
 .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000
+
 .venv/bin/streamlit run streamlit_app.py --server.port 8501
 ```
 
-## 10. URLs
+## 10. URLs locales
 
 | Interface | URL |
 |---|---|
@@ -276,115 +349,163 @@ Démarrage manuel équivalent :
 
 ## 11. Fonctionnalités
 
-**Matching des candidats** : sélection d'une offre (entreprise, ville, contrat, métier
-de l'offre, description), analyse et classement des candidats, filtre par score
-minimum, carte par candidat (ville, expérience, formation, métiers exercés, score de
-correspondance) et profil détaillé (métiers exercés et score `EXERCE`, compétences
-maîtrisées / à renforcer / absentes, comparaison compétence par compétence). Après
-une première analyse, les résultats sont rechargés automatiquement lorsqu'une autre
-offre est sélectionnée.
+### Matching des candidats
 
-**Gestion des candidats** : consultation (filtres par nom, ville, niveau d'études ;
-profil complet), ajout et modification (informations, compétences et niveaux,
-métier(s) et score `EXERCE`), suppression avec confirmation, recherche avancée par
-compétences (candidats possédant toutes les compétences choisies) et par métier.
+Le recruteur choisit une offre. L'application affiche ses informations (entreprise, ville, type de contrat, métier de l'offre et description), calcule le score de correspondance de chaque candidat et présente le classement.
 
-**Gestion des offres** : consultation (détails et description complète du poste),
-ajout et modification (métier, compétences requises et niveaux), suppression avec
-confirmation.
+Le recruteur peut ensuite :
 
-**API REST**
+- filtrer les candidats selon un score minimum ;
+- consulter la fiche de chaque candidat : ville, expérience, formation, métiers exercés et score de correspondance ;
+- ouvrir le profil détaillé d'un candidat ;
+- comparer les compétences requises à celles du candidat ;
+- repérer les compétences maîtrisées, à renforcer et manquantes.
+
+Après une première analyse, les résultats se rechargent automatiquement quand une autre offre est sélectionnée.
+
+### Gestion des candidats
+
+La liste des candidats peut être filtrée par nom, ville ou niveau d'études, et chaque profil consulté en détail. Le recruteur peut aussi :
+
+- ajouter un candidat ;
+- modifier ses informations personnelles ;
+- ajouter ou modifier ses compétences et leurs niveaux ;
+- lui associer un ou plusieurs métiers, avec leur score `EXERCE` ;
+- supprimer un candidat, après confirmation ;
+- rechercher les candidats qui possèdent toutes les compétences sélectionnées ;
+- rechercher les candidats par métier.
+
+### Gestion des offres
+
+Les offres sont consultables avec leurs détails et leur description complète. Le recruteur peut :
+
+- ajouter une offre ;
+- modifier ses informations ;
+- définir son métier ;
+- ajouter les compétences requises et leurs niveaux ;
+- supprimer une offre, après confirmation.
+
+### API REST
 
 | Méthode | Route | Rôle |
 |---|---|---|
-| GET | `/` | État de l'API |
-| GET | `/competences`, `/metiers` | Référentiels |
-| GET / POST | `/offres` | Lister / créer des offres |
-| PUT / DELETE | `/offres/{id_offre}` | Modifier / supprimer une offre |
-| GET / POST | `/candidats` | Lister / créer des candidats |
-| PUT / DELETE | `/candidats/{id_candidat}` | Modifier / supprimer un candidat |
-| GET | `/candidats/recherche?competences=...` | Recherche par compétences |
-| GET | `/candidats/metier?metier=...` | Recherche par métier |
-| GET | `/matching/{id_offre}` | Classement des candidats pour une offre |
+| GET | `/` | Vérifier l'état de l'API |
+| GET | `/competences`, `/metiers` | Récupérer les référentiels |
+| GET, POST | `/offres` | Lister ou créer des offres |
+| PUT, DELETE | `/offres/{id_offre}` | Modifier ou supprimer une offre |
+| GET, POST | `/candidats` | Lister ou créer des candidats |
+| PUT, DELETE | `/candidats/{id_candidat}` | Modifier ou supprimer un candidat |
+| GET | `/candidats/recherche?competences=...` | Rechercher des candidats par compétences |
+| GET | `/candidats/metier?metier=...` | Rechercher des candidats par métier |
+| GET | `/matching/{id_offre}` | Classer les candidats pour une offre |
 
-Lors d'une modification de candidat, le champ `metiers` est facultatif : absent, les
-relations `EXERCE` existantes sont conservées ; fourni, seules les associations
-retirées sont supprimées et un score existant n'est jamais effacé par une valeur vide.
+Lors de la modification d'un candidat, le champ `metiers` est facultatif. Absent, les relations `EXERCE` existantes sont conservées. Fourni, seules les associations retirées sont supprimées. Une valeur vide n'efface jamais un score existant.
 
 ## 12. Tests et vérifications
 
-### 12.1 Tests automatisés (pytest)
+### 12.1. Tests automatisés avec pytest
 
-La suite `tests/` (85 tests) couvre : configuration et garde-fous, connexion Neo4j,
-reconstruction depuis `data/graph_export.json` et son idempotence, contraintes
-d'unicité, CRUD des candidats et des offres, relations `POSSEDE`, `REQUIERT`,
-`EXERCE` et `CONCERNE`, recherches par compétences et par métier, matching des
-30 offres (scores recalculés indépendamment et classement comparé à
-`tests/data/matching_reference.json`).
+La suite `tests/` compte **85 tests**. Elle couvre :
 
-Les tests utilisent **uniquement une base Neo4j de test distincte**, décrite par
-`TEST_NEO4J_URI`, `TEST_NEO4J_USER` et `TEST_NEO4J_PASSWORD` (environnement ou fichier
-`.env.test`, ignoré par Git) :
+- la configuration et les garde-fous ;
+- la connexion à Neo4j ;
+- la reconstruction du graphe depuis `data/graph_export.json` et son idempotence ;
+- les contraintes d'unicité ;
+- les opérations CRUD sur les candidats et les offres ;
+- les relations `POSSEDE`, `REQUIERT`, `EXERCE` et `CONCERNE` ;
+- les recherches par compétences et par métier ;
+- le matching des 30 offres, avec un recalcul indépendant des scores et une comparaison du classement avec `tests/data/matching_reference.json`.
+
+**Base de test**
+
+Les tests utilisent uniquement une base Neo4j distincte de la production, décrite par trois variables :
+
+- `TEST_NEO4J_URI`
+- `TEST_NEO4J_USER`
+- `TEST_NEO4J_PASSWORD`
+
+Elles peuvent être définies dans l'environnement ou dans un fichier `.env.test`, ignoré par Git :
 
 ```bash
 pip install -r requirements-dev.txt
-cp .env.test.example .env.test       # puis renseigner la base de TEST
+cp .env.test.example .env.test
+```
+
+Renseignez les identifiants de la base de test dans `.env.test`, puis lancez :
+
+```bash
 python -m pytest
 ```
 
-Garde-fous :
-- les tests **refusent de démarrer** (code 3) si l'URI de test désigne la même base
-  que `NEO4J_URI` (même hôte et même port, quelle que soit l'écriture), ou si les deux
-  mènent au même serveur Neo4j (`serverID`) ;
-- l'application et les scripts sont redirigés vers la base de test avant d'être
-  importés, et l'API vérifie qu'elle est bien connectée au serveur de test ;
-- la base de test doit être **vide** au premier lancement : elle est reconstruite
-  depuis l'export ; une base contenant d'autres données est refusée ;
-- chaque test crée ses données avec des identifiants temporaires `ZZTEST_…` et ne
-  supprime que celles-ci ; le dernier test vérifie que la base est revenue
-  exactement à l'export.
+**Garde-fous de la suite**
 
-Sans configuration de test, seuls les tests de configuration s'exécutent ; les autres
-sont ignorés (`skipped`).
+- Les tests refusent de démarrer (code 3) si l'URI de test désigne la même base que `NEO4J_URI`, même écrite différemment.
+- Ils vérifient aussi que les deux connexions ne mènent pas au même serveur Neo4j (`serverID`).
+- L'application et les scripts sont redirigés vers la base de test avant d'être importés, et l'API vérifie qu'elle est bien connectée au serveur de test.
+- La base de test doit être vide au premier lancement : elle est alors reconstruite depuis l'export. Une base qui contient d'autres données est refusée.
+- Chaque test utilise des identifiants temporaires commençant par `ZZTEST_` et ne supprime que les données qu'il a créées.
+- Le dernier test vérifie que la base est revenue exactement à l'état de l'export.
 
-### 12.2 Vérifications manuelles
+Sans configuration de test, seuls les tests de configuration s'exécutent. Les autres sont ignorés (`skipped`).
+
+### 12.2. Vérifications manuelles
 
 ```bash
-curl http://127.0.0.1:8000/metiers           # l'API joint bien Neo4j
-curl http://127.0.0.1:8000/matching/OFF001    # classement pour une offre
-python scripts/matching_engine.py             # matching en console (lecture seule)
-python scripts/rebuild_graph.py --cible bolt://localhost:7687 --verifier   # compare la base à l'export (lecture seule)
+# Vérifier que l'API interroge bien Neo4j
+curl http://127.0.0.1:8000/metiers
+
+# Afficher le classement des candidats pour une offre
+curl http://127.0.0.1:8000/matching/OFF001
+
+# Lancer le matching dans le terminal
+python scripts/matching_engine.py
+
+# Comparer la base à l'export, en lecture seule
+python scripts/rebuild_graph.py --cible bolt://localhost:7687 --verifier
 ```
 
-Les listes renvoyées par l'API sont triées explicitement : candidats et offres par
-identifiant, compétences et métiers par nom, classement du matching par score
-décroissant puis identifiant. Les réponses sont donc identiques d'une base à l'autre
-pour les mêmes données.
+L'API trie explicitement ses résultats :
+
+- candidats et offres par identifiant ;
+- compétences et métiers par nom ;
+- matching par score décroissant, puis par identifiant de candidat.
+
+Avec les mêmes données, les réponses sont donc identiques d'une exécution à l'autre.
 
 ## 13. Structure du projet
 
+```text
+matching-candidats-offre/
+├── app/
+│   ├── config.py                    Configuration Neo4j commune (.env)
+│   └── main.py                      API FastAPI
+├── scripts/
+│   ├── generate_candidates.py       Génération des candidats
+│   ├── import_candidates.py         Import des candidats
+│   ├── generate_import_offers.py    Génération et import des offres
+│   ├── matching_engine.py           Matching en console
+│   ├── graph_model.py               Modèle du graphe : clés, relations, contraintes et empreinte
+│   ├── export_graph.py              Export du graphe en JSON (lecture seule)
+│   └── rebuild_graph.py             Reconstruction d'une base Neo4j
+├── data/
+│   ├── candidates.json              Données fictives des candidats
+│   └── graph_export.json            Export complet du graphe (anonymisé)
+├── tests/
+│   ├── conftest.py                  Configuration des tests
+│   ├── safety.py                    Garde-fous d'isolement
+│   ├── data/
+│   │   └── matching_reference.json  Classements de référence
+│   └── test_*.py                    Tests automatisés
+├── streamlit_app.py                 Interface web Streamlit
+├── start.sh                         Démarrage des services
+├── requirements.txt                 Dépendances Python
+├── requirements-dev.txt             Dépendances de test
+├── pytest.ini                       Configuration pytest
+├── .env.example                     Modèle de configuration
+├── .env.test.example                Modèle de configuration des tests
+└── .gitignore                       Fichiers exclus de Git
 ```
-app/
-  config.py                  configuration Neo4j commune (.env)
-  main.py                    API FastAPI
-scripts/
-  generate_candidates.py     génération de data/candidates.json
-  import_candidates.py       import des candidats
-  generate_import_offers.py  génération et import des offres
-  matching_engine.py         matching en console
-  graph_model.py             description du graphe (clés, relations, contraintes, empreinte)
-  export_graph.py            export du graphe en JSON (lecture seule)
-  rebuild_graph.py           reconstruction d'une base depuis l'export
-data/candidates.json         jeu de candidats fictif (entrée des scripts de génération)
-data/graph_export.json       export complet du graphe de référence (anonymisé)
-tests/                       tests automatisés (pytest, base de test isolée)
-  conftest.py, safety.py     configuration de test et garde-fous
-  data/matching_reference.json  classement validé des 30 offres
-streamlit_app.py             interface web
-start.sh                     démarrage des services
-requirements.txt             dépendances Python
-requirements-dev.txt         dépendances de test (pytest, httpx)
-pytest.ini                   configuration pytest
-.env.example                 modèle de configuration
-.env.test.example            modèle de configuration de la base de test
-```
+
+---
+
+**TalentMatch** associe Neo4j, FastAPI et Streamlit pour aider les recruteurs à analyser les profils et à repérer les candidats les plus adaptés à chaque offre.
