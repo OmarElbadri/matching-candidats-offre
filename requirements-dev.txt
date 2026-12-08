@@ -1,0 +1,4 @@
+# Dépendances de développement et de test (en plus de l'application).
+-r requirements.txt
+pytest>=8.0,<10.0
+httpx>=0.27,<1.0

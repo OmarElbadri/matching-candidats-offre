@@ -1,0 +1,8661 @@
+{
+  "meta": {
+    "format": "talentmatch-graph-export",
+    "version": 1,
+    "exporte_le": "2026-12-07T11:11:27+00:00",
+    "neo4j": {
+      "version": "2026.10.2",
+      "edition": "community"
+    },
+    "contraintes_unicite": [
+      {
+        "nom": "candidat_id_unique",
+        "label": "Candidat",
+        "propriete": "idCandidat"
+      },
+      {
+        "nom": "offre_id_unique",
+        "label": "Offre",
+        "propriete": "idOffre"
+      },
+      {
+        "nom": "metier_id_unique",
+        "label": "Metier",
+        "propriete": "idMetier"
+      },
+      {
+        "nom": "competence_id_unique",
+        "label": "Competence",
+        "propriete": "idCompetence"
+      },
+      {
+        "nom": "competence_nom_unique",
+        "label": "Competence",
+        "propriete": "nom"
+      }
+    ],
+    "comptes": {
+      "noeuds": {
+        "Competence": 50,
+        "Metier": 10,
+        "Candidat": 100,
+        "Offre": 30
+      },
+      "relations": {
+        "POSSEDE": 630,
+        "REQUIERT": 142,
+        "EXERCE": 219,
+        "CONCERNE": 30
+      }
+    },
+    "empreinte_sha256": "a4ee90577972c7112355a0960262d1bd56c8c0b4088c9403d83fc05a811fec0b",
+    "anonymisation": "Candidat CAND100 : nom, prénom, e-mail et ville remplacés par des valeurs neutres pour la publication. Identifiant, compétences, relations, scores EXERCE et résultats de matching inchangés. Cet export diffère de la base source uniquement sur ces 4 propriétés."
+  },
+  "noeuds": {
+    "Competence": [
+      {
+        "categorie": "Programmation",
+        "description": "Langage de programmation polyvalent",
+        "idCompetence": "COMP001",
+        "nom": "Python"
+      },
+      {
+        "categorie": "Programmation",
+        "idCompetence": "COMP002",
+        "description": "Langage de programmation orienté objet",
+        "nom": "Java"
+      },
+      {
+        "categorie": "Programmation",
+        "description": "Langage utilisé pour le développement web",
+        "idCompetence": "COMP003",
+        "nom": "JavaScript"
+      },
+      {
+        "categorie": "Programmation",
+        "idCompetence": "COMP004",
+        "description": "Langage de programmation côté serveur",
+        "nom": "PHP"
+      },
+      {
+        "categorie": "Programmation",
+        "idCompetence": "COMP005",
+        "description": "Langage de programmation procédural",
+        "nom": "C"
+      },
+      {
+        "categorie": "Programmation",
+        "idCompetence": "COMP006",
+        "description": "Langage de programmation orienté objet",
+        "nom": "C++"
+      },
+      {
+        "categorie": "Programmation",
+        "idCompetence": "COMP007",
+        "description": "Langage de programmation de Microsoft",
+        "nom": "C#"
+      },
+      {
+        "categorie": "Développement Web",
+        "idCompetence": "COMP008",
+        "description": "Langage de structuration des pages web",
+        "nom": "HTML"
+      },
+      {
+        "categorie": "Développement Web",
+        "idCompetence": "COMP009",
+        "description": "Langage de mise en forme des pages web",
+        "nom": "CSS"
+      },
+      {
+        "categorie": "Développement Web",
+        "description": "Bibliothèque JavaScript pour interfaces utilisateur",
+        "idCompetence": "COMP010",
+        "nom": "React"
+      },
+      {
+        "categorie": "Développement Web",
+        "description": "Environnement d'exécution JavaScript côté serveur",
+        "idCompetence": "COMP011",
+        "nom": "Node.js"
+      },
+      {
+        "categorie": "Développement Web",
+        "description": "Framework Python pour développer des API",
+        "idCompetence": "COMP012",
+        "nom": "FastAPI"
+      },
+      {
+        "categorie": "Bases de données",
+        "idCompetence": "COMP013",
+        "description": "Langage de manipulation des bases relationnelles",
+        "nom": "SQL"
+      },
+      {
+        "categorie": "Bases de données",
+        "description": "Système de gestion de bases relationnelles",
+        "idCompetence": "COMP014",
+        "nom": "MySQL"
+      },
+      {
+        "categorie": "Bases de données",
+        "description": "Système de gestion de bases relationnelles avancé",
+        "idCompetence": "COMP015",
+        "nom": "PostgreSQL"
+      },
+      {
+        "categorie": "Bases de données",
+        "description": "Système de gestion de bases NoSQL orienté documents",
+        "idCompetence": "COMP016",
+        "nom": "MongoDB"
+      },
+      {
+        "categorie": "Bases de données",
+        "description": "Système de gestion de bases de données orientées graphe",
+        "idCompetence": "COMP017",
+        "nom": "Neo4j"
+      },
+      {
+        "categorie": "Bases de données",
+        "description": "Base de données NoSQL clé-valeur en mémoire",
+        "idCompetence": "COMP018",
+        "nom": "Redis"
+      },
+      {
+        "categorie": "Bases de données",
+        "idCompetence": "COMP019",
+        "description": "Conception de modèles de données",
+        "nom": "Modélisation de bases de données"
+      },
+      {
+        "categorie": "Bases de données",
+        "idCompetence": "COMP020",
+        "description": "Gestion et maintenance des bases de données",
+        "nom": "Administration de bases de données"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Bibliothèque Python pour la manipulation de données",
+        "idCompetence": "COMP021",
+        "nom": "Pandas"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Bibliothèque Python pour le calcul numérique",
+        "idCompetence": "COMP022",
+        "nom": "NumPy"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Bibliothèque Python pour la visualisation de données",
+        "idCompetence": "COMP023",
+        "nom": "Matplotlib"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Outil Microsoft de visualisation et analyse de données",
+        "idCompetence": "COMP024",
+        "nom": "Power BI"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Outil de visualisation et analyse de données",
+        "idCompetence": "COMP025",
+        "nom": "Tableau"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Techniques d'apprentissage automatique",
+        "idCompetence": "COMP026",
+        "nom": "Machine Learning"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Bibliothèque Python pour le Machine Learning",
+        "idCompetence": "COMP027",
+        "nom": "Scikit-learn"
+      },
+      {
+        "categorie": "Data et IA",
+        "description": "Exploration et interprétation de données",
+        "idCompetence": "COMP028",
+        "nom": "Analyse de données"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "description": "Système d'exploitation de type Unix",
+        "idCompetence": "COMP029",
+        "nom": "Linux"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "description": "Système d'exploitation serveur de Microsoft",
+        "idCompetence": "COMP030",
+        "nom": "Windows Server"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "idCompetence": "COMP031",
+        "description": "Shell et langage de script sous Unix et Linux",
+        "nom": "Bash"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "description": "Suite de protocoles de communication réseau",
+        "idCompetence": "COMP032",
+        "nom": "TCP/IP"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "idCompetence": "COMP033",
+        "description": "Système de résolution des noms de domaine",
+        "nom": "DNS"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "idCompetence": "COMP034",
+        "description": "Protocole d'attribution automatique des adresses IP",
+        "nom": "DHCP"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "description": "Technologies et équipements de réseau Cisco",
+        "idCompetence": "COMP035",
+        "nom": "Cisco"
+      },
+      {
+        "categorie": "Réseaux et systèmes",
+        "description": "Création et gestion de machines virtuelles",
+        "idCompetence": "COMP036",
+        "nom": "Virtualisation"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "description": "Plateforme de conteneurisation d'applications",
+        "idCompetence": "COMP037",
+        "nom": "Docker"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "description": "Plateforme d'orchestration de conteneurs",
+        "idCompetence": "COMP038",
+        "nom": "Kubernetes"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "description": "Système de gestion de versions",
+        "idCompetence": "COMP039",
+        "nom": "Git"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "description": "Plateforme d'hébergement de dépôts Git",
+        "idCompetence": "COMP040",
+        "nom": "GitHub"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "idCompetence": "COMP041",
+        "description": "Pratiques d'intégration et de déploiement continus",
+        "nom": "CI/CD"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "idCompetence": "COMP042",
+        "description": "Plateforme de services Cloud d'Amazon",
+        "nom": "AWS"
+      },
+      {
+        "categorie": "DevOps et Cloud",
+        "description": "Plateforme de services Cloud de Microsoft",
+        "idCompetence": "COMP043",
+        "nom": "Azure"
+      },
+      {
+        "categorie": "Cybersécurité",
+        "idCompetence": "COMP044",
+        "description": "Protection des infrastructures et communications réseau",
+        "nom": "Sécurité réseau"
+      },
+      {
+        "categorie": "Cybersécurité",
+        "description": "Techniques de protection des informations",
+        "idCompetence": "COMP045",
+        "nom": "Cryptographie"
+      },
+      {
+        "categorie": "Cybersécurité",
+        "idCompetence": "COMP046",
+        "description": "Référentiels et ressources de sécurité des applications",
+        "nom": "OWASP"
+      },
+      {
+        "categorie": "Cybersécurité",
+        "description": "Tests d'intrusion pour évaluer la sécurité",
+        "idCompetence": "COMP047",
+        "nom": "Pentesting"
+      },
+      {
+        "categorie": "Cybersécurité",
+        "idCompetence": "COMP048",
+        "description": "Identification et traitement des failles de sécurité",
+        "nom": "Gestion des vulnérabilités"
+      },
+      {
+        "categorie": "Compétences transversales",
+        "description": "Conception et utilisation d'interfaces API REST",
+        "idCompetence": "COMP049",
+        "nom": "API REST"
+      },
+      {
+        "categorie": "Compétences transversales",
+        "idCompetence": "COMP050",
+        "description": "Langage de modélisation des systèmes logiciels",
+        "nom": "UML"
+      }
+    ],
+    "Metier": [
+      {
+        "idMetier": "MET001",
+        "domaine": "Développement",
+        "description": "Développe et maintient des applications web",
+        "nom": "Développeur Web"
+      },
+      {
+        "idMetier": "MET002",
+        "domaine": "Développement",
+        "description": "Développe la logique serveur et les API des applications",
+        "nom": "Développeur Backend"
+      },
+      {
+        "idMetier": "MET003",
+        "domaine": "Développement",
+        "description": "Conçoit et développe des applications mobiles",
+        "nom": "Développeur Mobile"
+      },
+      {
+        "idMetier": "MET004",
+        "domaine": "Data",
+        "description": "Analyse les données pour produire des informations utiles",
+        "nom": "Data Analyst"
+      },
+      {
+        "idMetier": "MET005",
+        "domaine": "Data / IA",
+        "description": "Utilise les statistiques et le Machine Learning pour exploiter les données",
+        "nom": "Data Scientist"
+      },
+      {
+        "idMetier": "MET006",
+        "domaine": "Bases de données",
+        "description": "Administre, sécurise et optimise les bases de données",
+        "nom": "Administrateur de bases de données"
+      },
+      {
+        "idMetier": "MET007",
+        "domaine": "Réseaux",
+        "description": "Configure et assure la maintenance des infrastructures réseau",
+        "nom": "Administrateur Réseau"
+      },
+      {
+        "idMetier": "MET008",
+        "domaine": "Systèmes",
+        "description": "Installe, configure et maintient les systèmes informatiques",
+        "nom": "Administrateur Système"
+      },
+      {
+        "idMetier": "MET009",
+        "domaine": "DevOps / Cloud",
+        "description": "Automatise le déploiement et la gestion des infrastructures informatiques",
+        "nom": "DevOps Engineer"
+      },
+      {
+        "idMetier": "MET010",
+        "domaine": "Sécurité",
+        "description": "Surveille et analyse les risques et incidents de sécurité informatique",
+        "nom": "Cybersécurité Analyst"
+      }
+    ],
+    "Candidat": [
+      {
+        "idCandidat": "CAND001",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 0,
+        "nom": "Benali",
+        "prenom": "Adam",
+        "email": "adam.benali@example.com"
+      },
+      {
+        "idCandidat": "CAND002",
+        "ville": "Fes",
+        "niveauEtude": "Bac",
+        "anneesExperience": 10,
+        "nom": "Bouzid",
+        "prenom": "Rania",
+        "email": "rania.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND003",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 0,
+        "nom": "Benali",
+        "prenom": "Rachid",
+        "email": "rachid.benali@example.com"
+      },
+      {
+        "idCandidat": "CAND004",
+        "ville": "Marrakech",
+        "niveauEtude": "Master",
+        "anneesExperience": 9,
+        "nom": "Chraibi",
+        "prenom": "Sara",
+        "email": "sara.chraibi@example.com"
+      },
+      {
+        "idCandidat": "CAND005",
+        "ville": "Rabat",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 10,
+        "nom": "Kadiri",
+        "prenom": "Dounia",
+        "email": "dounia.kadiri@example.com"
+      },
+      {
+        "idCandidat": "CAND006",
+        "ville": "Rabat",
+        "niveauEtude": "Master",
+        "anneesExperience": 8,
+        "nom": "Bouzid",
+        "prenom": "Abderrahim",
+        "email": "abderrahim.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND007",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Master",
+        "anneesExperience": 2,
+        "nom": "El Khayat",
+        "prenom": "Nour",
+        "email": "nour.elkhayat@example.com"
+      },
+      {
+        "idCandidat": "CAND008",
+        "ville": "Fes",
+        "niveauEtude": "Bac",
+        "anneesExperience": 2,
+        "nom": "Daoudi",
+        "prenom": "Hajar",
+        "email": "hajar.daoudi@example.com"
+      },
+      {
+        "idCandidat": "CAND009",
+        "ville": "Agadir",
+        "niveauEtude": "Bac",
+        "anneesExperience": 0,
+        "nom": "Saidi",
+        "prenom": "Fouad",
+        "email": "fouad.saidi@example.com"
+      },
+      {
+        "idCandidat": "CAND010",
+        "ville": "Casablanca",
+        "niveauEtude": "Master",
+        "anneesExperience": 6,
+        "nom": "Tazi",
+        "prenom": "Imane",
+        "email": "imane.tazi@example.com"
+      },
+      {
+        "idCandidat": "CAND011",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 9,
+        "nom": "Belhaj",
+        "prenom": "Reda",
+        "email": "reda.belhaj@example.com"
+      },
+      {
+        "idCandidat": "CAND012",
+        "ville": "Agadir",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 8,
+        "nom": "Slaoui",
+        "prenom": "Fouad",
+        "email": "fouad.slaoui@example.com"
+      },
+      {
+        "idCandidat": "CAND013",
+        "ville": "Tanger",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 4,
+        "nom": "Saidi",
+        "prenom": "Asmae",
+        "email": "asmae.saidi@example.com"
+      },
+      {
+        "idCandidat": "CAND014",
+        "ville": "Agadir",
+        "niveauEtude": "Master",
+        "anneesExperience": 7,
+        "nom": "Abkari",
+        "prenom": "Samir",
+        "email": "samir.abkari@example.com"
+      },
+      {
+        "idCandidat": "CAND015",
+        "ville": "Rabat",
+        "niveauEtude": "Master",
+        "anneesExperience": 2,
+        "nom": "Idrissi",
+        "prenom": "Mehdi",
+        "email": "mehdi.idrissi@example.com"
+      },
+      {
+        "idCandidat": "CAND016",
+        "ville": "Agadir",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Mouline",
+        "prenom": "Badr",
+        "email": "badr.mouline@example.com"
+      },
+      {
+        "idCandidat": "CAND017",
+        "ville": "Casablanca",
+        "niveauEtude": "Master",
+        "anneesExperience": 9,
+        "nom": "Abkari",
+        "prenom": "Youssef",
+        "email": "youssef.abkari@example.com"
+      },
+      {
+        "idCandidat": "CAND018",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Lahlou",
+        "prenom": "Oumaima",
+        "email": "oumaima.lahlou@example.com"
+      },
+      {
+        "idCandidat": "CAND019",
+        "ville": "Fes",
+        "niveauEtude": "Bac",
+        "anneesExperience": 0,
+        "nom": "Cherkaoui",
+        "prenom": "Omar",
+        "email": "omar.cherkaoui@example.com"
+      },
+      {
+        "idCandidat": "CAND020",
+        "ville": "Marrakech",
+        "niveauEtude": "Bac",
+        "anneesExperience": 2,
+        "nom": "Benkirane",
+        "prenom": "Rachid",
+        "email": "rachid.benkirane@example.com"
+      },
+      {
+        "idCandidat": "CAND021",
+        "ville": "Marrakech",
+        "niveauEtude": "Master",
+        "anneesExperience": 10,
+        "nom": "El Khayat",
+        "prenom": "Youssef",
+        "email": "youssef.elkhayat@example.com"
+      },
+      {
+        "idCandidat": "CAND022",
+        "ville": "Casablanca",
+        "niveauEtude": "Bac",
+        "anneesExperience": 4,
+        "nom": "Benjelloun",
+        "prenom": "Marwa",
+        "email": "marwa.benjelloun@example.com"
+      },
+      {
+        "idCandidat": "CAND023",
+        "ville": "Rabat",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 10,
+        "nom": "Benali",
+        "prenom": "Mouad",
+        "email": "mouad.benali@example.com"
+      },
+      {
+        "idCandidat": "CAND024",
+        "ville": "Rabat",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Zniber",
+        "prenom": "Ayoub",
+        "email": "ayoub.zniber@example.com"
+      },
+      {
+        "idCandidat": "CAND025",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Master",
+        "anneesExperience": 2,
+        "nom": "Alaoui",
+        "prenom": "Mouad",
+        "email": "mouad.alaoui@example.com"
+      },
+      {
+        "idCandidat": "CAND026",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Bac",
+        "anneesExperience": 10,
+        "nom": "Naji",
+        "prenom": "Khadija",
+        "email": "khadija.naji@example.com"
+      },
+      {
+        "idCandidat": "CAND027",
+        "ville": "Tanger",
+        "niveauEtude": "Licence",
+        "anneesExperience": 0,
+        "nom": "Benkirane",
+        "prenom": "Mounir",
+        "email": "mounir.benkirane@example.com"
+      },
+      {
+        "idCandidat": "CAND028",
+        "ville": "Marrakech",
+        "niveauEtude": "Bac",
+        "anneesExperience": 4,
+        "nom": "Chraibi",
+        "prenom": "Imane",
+        "email": "imane.chraibi@example.com"
+      },
+      {
+        "idCandidat": "CAND029",
+        "ville": "Rabat",
+        "niveauEtude": "Licence",
+        "anneesExperience": 2,
+        "nom": "Kabbaj",
+        "prenom": "Khadija",
+        "email": "khadija.kabbaj@example.com"
+      },
+      {
+        "idCandidat": "CAND030",
+        "ville": "Rabat",
+        "niveauEtude": "Licence",
+        "anneesExperience": 7,
+        "nom": "Saidi",
+        "prenom": "Khadija",
+        "email": "khadija.saidi@example.com"
+      },
+      {
+        "idCandidat": "CAND031",
+        "ville": "Casablanca",
+        "niveauEtude": "Master",
+        "anneesExperience": 1,
+        "nom": "Mouline",
+        "prenom": "Karim",
+        "email": "karim.mouline@example.com"
+      },
+      {
+        "idCandidat": "CAND032",
+        "ville": "Fes",
+        "niveauEtude": "Licence",
+        "anneesExperience": 5,
+        "nom": "Khalil",
+        "prenom": "Abdelilah",
+        "email": "abdelilah.khalil@example.com"
+      },
+      {
+        "idCandidat": "CAND033",
+        "ville": "Agadir",
+        "niveauEtude": "Master",
+        "anneesExperience": 7,
+        "nom": "Mokhtari",
+        "prenom": "Marwa",
+        "email": "marwa.mokhtari@example.com"
+      },
+      {
+        "idCandidat": "CAND034",
+        "ville": "Marrakech",
+        "niveauEtude": "Master",
+        "anneesExperience": 9,
+        "nom": "Ouazzani",
+        "prenom": "Karim",
+        "email": "karim.ouazzani@example.com"
+      },
+      {
+        "idCandidat": "CAND035",
+        "ville": "Agadir",
+        "niveauEtude": "Licence",
+        "anneesExperience": 1,
+        "nom": "Fassi",
+        "prenom": "Nabil",
+        "email": "nabil.fassi@example.com"
+      },
+      {
+        "idCandidat": "CAND036",
+        "ville": "Agadir",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 2,
+        "nom": "Saidi",
+        "prenom": "Anas",
+        "email": "anas.saidi@example.com"
+      },
+      {
+        "idCandidat": "CAND037",
+        "ville": "Fes",
+        "niveauEtude": "Bac",
+        "anneesExperience": 4,
+        "nom": "Saidi",
+        "prenom": "Rania",
+        "email": "rania.saidi@example.com"
+      },
+      {
+        "idCandidat": "CAND038",
+        "ville": "Fes",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 5,
+        "nom": "Jebli",
+        "prenom": "Oumaima",
+        "email": "oumaima.jebli@example.com"
+      },
+      {
+        "idCandidat": "CAND039",
+        "ville": "Casablanca",
+        "niveauEtude": "Licence",
+        "anneesExperience": 1,
+        "nom": "Ouazzani",
+        "prenom": "Anas",
+        "email": "anas.ouazzani@example.com"
+      },
+      {
+        "idCandidat": "CAND040",
+        "ville": "Rabat",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Chraibi",
+        "prenom": "Zineb",
+        "email": "zineb.chraibi@example.com"
+      },
+      {
+        "idCandidat": "CAND041",
+        "ville": "Fes",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 10,
+        "nom": "El Amrani",
+        "prenom": "Khadija",
+        "email": "khadija.elamrani@example.com"
+      },
+      {
+        "idCandidat": "CAND042",
+        "ville": "Agadir",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Bouzid",
+        "prenom": "Dounia",
+        "email": "dounia.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND043",
+        "ville": "Casablanca",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 4,
+        "nom": "Tahiri",
+        "prenom": "Zakaria",
+        "email": "zakaria.tahiri@example.com"
+      },
+      {
+        "idCandidat": "CAND044",
+        "ville": "Tanger",
+        "niveauEtude": "Bac",
+        "anneesExperience": 5,
+        "nom": "Ait Lahcen",
+        "prenom": "Youssef",
+        "email": "youssef.aitlahcen@example.com"
+      },
+      {
+        "idCandidat": "CAND045",
+        "ville": "Tanger",
+        "niveauEtude": "Bac",
+        "anneesExperience": 1,
+        "nom": "Fassi",
+        "prenom": "Mouad",
+        "email": "mouad.fassi@example.com"
+      },
+      {
+        "idCandidat": "CAND046",
+        "ville": "Casablanca",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Daoudi",
+        "prenom": "Asmae",
+        "email": "asmae.daoudi@example.com"
+      },
+      {
+        "idCandidat": "CAND047",
+        "ville": "Agadir",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 3,
+        "nom": "Haddad",
+        "prenom": "Dounia",
+        "email": "dounia.haddad@example.com"
+      },
+      {
+        "idCandidat": "CAND048",
+        "ville": "Tanger",
+        "niveauEtude": "Licence",
+        "anneesExperience": 3,
+        "nom": "Fassi",
+        "prenom": "Chaimae",
+        "email": "chaimae.fassi@example.com"
+      },
+      {
+        "idCandidat": "CAND049",
+        "ville": "Tanger",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Bennani",
+        "prenom": "Youssef",
+        "email": "youssef.bennani@example.com"
+      },
+      {
+        "idCandidat": "CAND050",
+        "ville": "Casablanca",
+        "niveauEtude": "Bac",
+        "anneesExperience": 0,
+        "nom": "Lahlou",
+        "prenom": "Meryem",
+        "email": "meryem.lahlou@example.com"
+      },
+      {
+        "idCandidat": "CAND051",
+        "ville": "Tanger",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 7,
+        "nom": "Chraibi",
+        "prenom": "Ikram",
+        "email": "ikram.chraibi@example.com"
+      },
+      {
+        "idCandidat": "CAND052",
+        "ville": "Rabat",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Kadiri",
+        "prenom": "Reda",
+        "email": "reda.kadiri@example.com"
+      },
+      {
+        "idCandidat": "CAND053",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 0,
+        "nom": "Cherkaoui",
+        "prenom": "Hicham",
+        "email": "hicham.cherkaoui@example.com"
+      },
+      {
+        "idCandidat": "CAND054",
+        "ville": "Fes",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Alami",
+        "prenom": "Said",
+        "email": "said.alami@example.com"
+      },
+      {
+        "idCandidat": "CAND055",
+        "ville": "Marrakech",
+        "niveauEtude": "Bac",
+        "anneesExperience": 3,
+        "nom": "Benjelloun",
+        "prenom": "Asmae",
+        "email": "asmae.benjelloun@example.com"
+      },
+      {
+        "idCandidat": "CAND056",
+        "ville": "Tanger",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 10,
+        "nom": "Idrissi",
+        "prenom": "Mounir",
+        "email": "mounir.idrissi@example.com"
+      },
+      {
+        "idCandidat": "CAND057",
+        "ville": "Casablanca",
+        "niveauEtude": "Licence",
+        "anneesExperience": 8,
+        "nom": "Mouline",
+        "prenom": "Hajar",
+        "email": "hajar.mouline@example.com"
+      },
+      {
+        "idCandidat": "CAND058",
+        "ville": "Agadir",
+        "niveauEtude": "Master",
+        "anneesExperience": 4,
+        "nom": "Jebli",
+        "prenom": "Mounir",
+        "email": "mounir.jebli@example.com"
+      },
+      {
+        "idCandidat": "CAND059",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Master",
+        "anneesExperience": 0,
+        "nom": "Lahlou",
+        "prenom": "Zakaria",
+        "email": "zakaria.lahlou@example.com"
+      },
+      {
+        "idCandidat": "CAND060",
+        "ville": "Casablanca",
+        "niveauEtude": "Master",
+        "anneesExperience": 5,
+        "nom": "El Khayat",
+        "prenom": "Adam",
+        "email": "adam.elkhayat@example.com"
+      },
+      {
+        "idCandidat": "CAND061",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 2,
+        "nom": "El Amrani",
+        "prenom": "Khalid",
+        "email": "khalid.elamrani@example.com"
+      },
+      {
+        "idCandidat": "CAND062",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Licence",
+        "anneesExperience": 3,
+        "nom": "Benkirane",
+        "prenom": "Zakaria",
+        "email": "zakaria.benkirane@example.com"
+      },
+      {
+        "idCandidat": "CAND063",
+        "ville": "Tanger",
+        "niveauEtude": "Bac",
+        "anneesExperience": 7,
+        "nom": "Tahiri",
+        "prenom": "Mounir",
+        "email": "mounir.tahiri@example.com"
+      },
+      {
+        "idCandidat": "CAND064",
+        "ville": "Marrakech",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 5,
+        "nom": "Belhaj",
+        "prenom": "Taha",
+        "email": "taha.belhaj@example.com"
+      },
+      {
+        "idCandidat": "CAND065",
+        "ville": "Tanger",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Benali",
+        "prenom": "Zakaria",
+        "email": "zakaria.benali@example.com"
+      },
+      {
+        "idCandidat": "CAND066",
+        "ville": "Casablanca",
+        "niveauEtude": "Master",
+        "anneesExperience": 9,
+        "nom": "Kadiri",
+        "prenom": "Hamza",
+        "email": "hamza.kadiri@example.com"
+      },
+      {
+        "idCandidat": "CAND067",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Licence",
+        "anneesExperience": 3,
+        "nom": "Jebli",
+        "prenom": "Amine",
+        "email": "amine.jebli@example.com"
+      },
+      {
+        "idCandidat": "CAND068",
+        "ville": "Tanger",
+        "niveauEtude": "Master",
+        "anneesExperience": 10,
+        "nom": "Idrissi",
+        "prenom": "Oumaima",
+        "email": "oumaima.idrissi@example.com"
+      },
+      {
+        "idCandidat": "CAND069",
+        "ville": "Rabat",
+        "niveauEtude": "Master",
+        "anneesExperience": 2,
+        "nom": "Berrada",
+        "prenom": "Omar",
+        "email": "omar.berrada@example.com"
+      },
+      {
+        "idCandidat": "CAND070",
+        "ville": "Marrakech",
+        "niveauEtude": "Master",
+        "anneesExperience": 6,
+        "nom": "Zniber",
+        "prenom": "Hicham",
+        "email": "hicham.zniber@example.com"
+      },
+      {
+        "idCandidat": "CAND071",
+        "ville": "Casablanca",
+        "niveauEtude": "Bac",
+        "anneesExperience": 1,
+        "nom": "Tazi",
+        "prenom": "Badr",
+        "email": "badr.tazi@example.com"
+      },
+      {
+        "idCandidat": "CAND072",
+        "ville": "Fes",
+        "niveauEtude": "Bac",
+        "anneesExperience": 7,
+        "nom": "El Amrani",
+        "prenom": "Anas",
+        "email": "anas.elamrani@example.com"
+      },
+      {
+        "idCandidat": "CAND073",
+        "ville": "Agadir",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 2,
+        "nom": "Haddad",
+        "prenom": "Hamza",
+        "email": "hamza.haddad@example.com"
+      },
+      {
+        "idCandidat": "CAND074",
+        "ville": "Fes",
+        "niveauEtude": "Licence",
+        "anneesExperience": 5,
+        "nom": "Ait Lahcen",
+        "prenom": "Hamza",
+        "email": "hamza.aitlahcen@example.com"
+      },
+      {
+        "idCandidat": "CAND075",
+        "ville": "Marrakech",
+        "niveauEtude": "Bac",
+        "anneesExperience": 1,
+        "nom": "Bouzid",
+        "prenom": "Ikram",
+        "email": "ikram.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND076",
+        "ville": "Tanger",
+        "niveauEtude": "Licence",
+        "anneesExperience": 0,
+        "nom": "Khalil",
+        "prenom": "Hicham",
+        "email": "hicham.khalil@example.com"
+      },
+      {
+        "idCandidat": "CAND077",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Licence",
+        "anneesExperience": 7,
+        "nom": "Benali",
+        "prenom": "Sara",
+        "email": "sara.benali@example.com"
+      },
+      {
+        "idCandidat": "CAND078",
+        "ville": "Marrakech",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 4,
+        "nom": "Bennani",
+        "prenom": "Khadija",
+        "email": "khadija.bennani@example.com"
+      },
+      {
+        "idCandidat": "CAND079",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 5,
+        "nom": "Boulahya",
+        "prenom": "Bilal",
+        "email": "bilal.boulahya@example.com"
+      },
+      {
+        "idCandidat": "CAND080",
+        "ville": "Rabat",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 7,
+        "nom": "Zniber",
+        "prenom": "Imane",
+        "email": "imane.zniber@example.com"
+      },
+      {
+        "idCandidat": "CAND081",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Licence",
+        "anneesExperience": 3,
+        "nom": "Chraibi",
+        "prenom": "Jamal",
+        "email": "jamal.chraibi@example.com"
+      },
+      {
+        "idCandidat": "CAND082",
+        "ville": "Fes",
+        "niveauEtude": "Master",
+        "anneesExperience": 4,
+        "nom": "El Amrani",
+        "prenom": "Ayoub",
+        "email": "ayoub.elamrani@example.com"
+      },
+      {
+        "idCandidat": "CAND083",
+        "ville": "Tanger",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 8,
+        "nom": "Tahiri",
+        "prenom": "Khadija",
+        "email": "khadija.tahiri@example.com"
+      },
+      {
+        "idCandidat": "CAND084",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 10,
+        "nom": "Cherkaoui",
+        "prenom": "Soufiane",
+        "email": "soufiane.cherkaoui@example.com"
+      },
+      {
+        "idCandidat": "CAND085",
+        "ville": "Casablanca",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 7,
+        "nom": "Mouline",
+        "prenom": "Mounir",
+        "email": "mounir.mouline@example.com"
+      },
+      {
+        "idCandidat": "CAND086",
+        "ville": "Rabat",
+        "niveauEtude": "Bac",
+        "anneesExperience": 1,
+        "nom": "Tahiri",
+        "prenom": "Youssef",
+        "email": "youssef.tahiri@example.com"
+      },
+      {
+        "idCandidat": "CAND087",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 2,
+        "nom": "Jebli",
+        "prenom": "Mouad",
+        "email": "mouad.jebli@example.com"
+      },
+      {
+        "idCandidat": "CAND088",
+        "ville": "Tanger",
+        "niveauEtude": "Bac",
+        "anneesExperience": 9,
+        "nom": "Daoudi",
+        "prenom": "Ayoub",
+        "email": "ayoub.daoudi@example.com"
+      },
+      {
+        "idCandidat": "CAND089",
+        "ville": "Tanger",
+        "niveauEtude": "Master",
+        "anneesExperience": 5,
+        "nom": "Benjelloun",
+        "prenom": "Mouad",
+        "email": "mouad.benjelloun@example.com"
+      },
+      {
+        "idCandidat": "CAND090",
+        "ville": "Marrakech",
+        "niveauEtude": "Licence",
+        "anneesExperience": 7,
+        "nom": "Naji",
+        "prenom": "Nour",
+        "email": "nour.naji@example.com"
+      },
+      {
+        "idCandidat": "CAND091",
+        "ville": "Tanger",
+        "niveauEtude": "Master",
+        "anneesExperience": 9,
+        "nom": "Amrani",
+        "prenom": "Khalid",
+        "email": "khalid.amrani@example.com"
+      },
+      {
+        "idCandidat": "CAND092",
+        "ville": "Tanger",
+        "niveauEtude": "Licence",
+        "anneesExperience": 6,
+        "nom": "Bouzid",
+        "prenom": "Abderrahim",
+        "email": "abderrahim.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND093",
+        "ville": "Casablanca",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 8,
+        "nom": "Kabbaj",
+        "prenom": "Amina",
+        "email": "amina.kabbaj@example.com"
+      },
+      {
+        "idCandidat": "CAND094",
+        "ville": "Fes",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 6,
+        "nom": "Rami",
+        "prenom": "Chaimae",
+        "email": "chaimae.rami@example.com"
+      },
+      {
+        "idCandidat": "CAND095",
+        "ville": "Rabat",
+        "niveauEtude": "Licence",
+        "anneesExperience": 0,
+        "nom": "Belhaj",
+        "prenom": "Mehdi",
+        "email": "mehdi.belhaj@example.com"
+      },
+      {
+        "idCandidat": "CAND096",
+        "ville": "Tanger",
+        "niveauEtude": "Master",
+        "anneesExperience": 3,
+        "nom": "Daoudi",
+        "prenom": "Asmae",
+        "email": "asmae.daoudi@example.com"
+      },
+      {
+        "idCandidat": "CAND097",
+        "ville": "Marrakech",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 8,
+        "nom": "Bouzid",
+        "prenom": "Ayoub",
+        "email": "ayoub.bouzid@example.com"
+      },
+      {
+        "idCandidat": "CAND098",
+        "ville": "Marrakech",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 4,
+        "nom": "Lamrani",
+        "prenom": "Youssef",
+        "email": "youssef.lamrani@example.com"
+      },
+      {
+        "idCandidat": "CAND099",
+        "ville": "Beni Mellal",
+        "niveauEtude": "Doctorat",
+        "anneesExperience": 5,
+        "nom": "Kabbaj",
+        "prenom": "Ilyas",
+        "email": "ilyas.kabbaj@example.com"
+      },
+      {
+        "idCandidat": "CAND100",
+        "ville": "Non renseignée",
+        "niveauEtude": "bac +5",
+        "anneesExperience": 3,
+        "nom": "CAND100",
+        "prenom": "Candidat",
+        "email": "cand100@example.com"
+      }
+    ],
+    "Offre": [
+      {
+        "ville": "Tanger",
+        "entreprise": "Atlas Digital",
+        "titre": "Développeur Frontend",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Web. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF001"
+      },
+      {
+        "ville": "Beni Mellal",
+        "entreprise": "CyberShield",
+        "titre": "Développeur Mobile",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Mobile. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF002"
+      },
+      {
+        "ville": "Casablanca",
+        "entreprise": "NetSecure",
+        "titre": "Security Analyst",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Cybersécurité Analyst. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF003"
+      },
+      {
+        "entreprise": "Digital Horizon",
+        "ville": "Tanger",
+        "titre": "Ingénieur DevOps",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de DevOps Engineer. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF004"
+      },
+      {
+        "entreprise": "BlueStack",
+        "ville": "Fes",
+        "titre": "Développeur Web",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Web. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF005"
+      },
+      {
+        "entreprise": "NextGen IT",
+        "ville": "Beni Mellal",
+        "titre": "Cloud Engineer",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de DevOps Engineer. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF006"
+      },
+      {
+        "ville": "Marrakech",
+        "entreprise": "WebCore",
+        "titre": "Développeur API",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Backend. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF007"
+      },
+      {
+        "entreprise": "DataVision",
+        "ville": "Fes",
+        "titre": "Ingénieur Backend",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Backend. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF008"
+      },
+      {
+        "ville": "Beni Mellal",
+        "entreprise": "Innovate Maroc",
+        "titre": "Développeur Full Stack",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Web. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF009"
+      },
+      {
+        "ville": "Rabat",
+        "entreprise": "Atlas Digital",
+        "titre": "Développeur Mobile",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Mobile. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF010"
+      },
+      {
+        "ville": "Beni Mellal",
+        "entreprise": "DataVision",
+        "titre": "Administrateur DBA",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur de bases de données. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF011"
+      },
+      {
+        "entreprise": "SmartTech",
+        "ville": "Tanger",
+        "titre": "Data Scientist",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Data Scientist. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF012"
+      },
+      {
+        "entreprise": "CloudWay",
+        "ville": "Fes",
+        "titre": "Développeur Android",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Mobile. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF013"
+      },
+      {
+        "entreprise": "Morocco Solutions",
+        "ville": "Tanger",
+        "titre": "Ingénieur Backend",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Backend. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF014"
+      },
+      {
+        "ville": "Tanger",
+        "entreprise": "TechBridge",
+        "titre": "Ingénieur Réseau",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Réseau. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF015"
+      },
+      {
+        "ville": "Casablanca",
+        "entreprise": "Atlas Digital",
+        "titre": "Administrateur Réseau",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Réseau. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF016"
+      },
+      {
+        "entreprise": "SmartTech",
+        "ville": "Tanger",
+        "titre": "Analyste BI",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Data Analyst. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF017"
+      },
+      {
+        "ville": "Beni Mellal",
+        "entreprise": "Atlas Digital",
+        "titre": "Network Engineer",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Réseau. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF018"
+      },
+      {
+        "entreprise": "DataVision",
+        "ville": "Marrakech",
+        "titre": "Analyste BI",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Data Analyst. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF019"
+      },
+      {
+        "ville": "Marrakech",
+        "entreprise": "NetSecure",
+        "titre": "Analyste de données",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Data Analyst. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF020"
+      },
+      {
+        "entreprise": "SmartTech",
+        "ville": "Casablanca",
+        "titre": "Data Analyst",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Data Analyst. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF021"
+      },
+      {
+        "entreprise": "Atlas Digital",
+        "ville": "Fes",
+        "titre": "Développeur Mobile",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Mobile. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF022"
+      },
+      {
+        "ville": "Rabat",
+        "entreprise": "DataVision",
+        "titre": "Administrateur Système",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Système. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF023"
+      },
+      {
+        "ville": "Rabat",
+        "entreprise": "CyberShield",
+        "titre": "Développeur Web",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Web. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF024"
+      },
+      {
+        "entreprise": "Digital Horizon",
+        "ville": "Agadir",
+        "titre": "System Administrator",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Système. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF025"
+      },
+      {
+        "entreprise": "BlueStack",
+        "ville": "Fes",
+        "titre": "Développeur API",
+        "typeContrat": "Freelance",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Backend. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF026"
+      },
+      {
+        "ville": "Rabat",
+        "entreprise": "SmartTech",
+        "titre": "DevOps Engineer",
+        "typeContrat": "CDD",
+        "description": "Nous recherchons un professionnel pour le poste de DevOps Engineer. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF027"
+      },
+      {
+        "ville": "Marrakech",
+        "entreprise": "Atlas Digital",
+        "titre": "Ingénieur Réseau",
+        "typeContrat": "CDI",
+        "description": "Nous recherchons un professionnel pour le poste de Administrateur Réseau. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF028"
+      },
+      {
+        "entreprise": "TechBridge",
+        "ville": "Fes",
+        "titre": "Analyste IA",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Data Scientist. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF029"
+      },
+      {
+        "ville": "Beni Mellal",
+        "entreprise": "Innovate Maroc",
+        "titre": "Développeur Mobile",
+        "typeContrat": "Stage",
+        "description": "Nous recherchons un professionnel pour le poste de Développeur Mobile. Le candidat devra posséder les compétences nécessaires et contribuer aux projets de notre entreprise.",
+        "idOffre": "OFF030"
+      }
+    ]
+  },
+  "relations": {
+    "POSSEDE": [
+      {
+        "de": "CAND001",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND001",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND001",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND016",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND016",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND016",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND022",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND022",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND022",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND022",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND030",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND030",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND030",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND030",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND033",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND033",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND033",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND043",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND043",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND043",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND043",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND046",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND046",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND046",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND053",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND053",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND053",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND057",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND057",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND057",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "COMP043",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND074",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND074",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND074",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND086",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND086",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND086",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND086",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND093",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND093",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND093",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND093",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP016",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP042",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP046",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND097",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND097",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND097",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND097",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND098",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND098",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND098",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND098",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP005",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveau": "Débutant"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP009",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP017",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP018",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveau": "Avancé"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      },
+      {
+        "de": "CAND100",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveau": "Intermédiaire"
+        }
+      }
+    ],
+    "REQUIERT": [
+      {
+        "de": "OFF001",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF001",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF001",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF001",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF001",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF001",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF002",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP045",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP047",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF003",
+        "vers": "COMP048",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF004",
+        "vers": "COMP038",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF004",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF004",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF004",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF005",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF006",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF006",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF006",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF006",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF006",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF007",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF007",
+        "vers": "COMP012",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF007",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF007",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP004",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF008",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF009",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF009",
+        "vers": "COMP008",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF009",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF009",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF009",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF010",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF010",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF010",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF010",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF011",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF011",
+        "vers": "COMP014",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF011",
+        "vers": "COMP019",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF011",
+        "vers": "COMP020",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF011",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF012",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF012",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF012",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF012",
+        "vers": "COMP026",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF012",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF013",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF013",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF013",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF013",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF013",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF014",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF014",
+        "vers": "COMP015",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF014",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF015",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF015",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF015",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF016",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF016",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF016",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF016",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP013",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF017",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP029",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP034",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF018",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF019",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF019",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF019",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF019",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF020",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF020",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF020",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF020",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP022",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP023",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP024",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP025",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF021",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF022",
+        "vers": "COMP003",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF022",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF022",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF022",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF023",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF023",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF023",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF023",
+        "vers": "COMP037",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF024",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF024",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF024",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF024",
+        "vers": "COMP050",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF025",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF025",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF025",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF025",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF026",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF026",
+        "vers": "COMP011",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF026",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF026",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF027",
+        "vers": "COMP031",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF027",
+        "vers": "COMP039",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF027",
+        "vers": "COMP040",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF027",
+        "vers": "COMP041",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP030",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP032",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP033",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP035",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP036",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF028",
+        "vers": "COMP044",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF029",
+        "vers": "COMP001",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF029",
+        "vers": "COMP021",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF029",
+        "vers": "COMP027",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF029",
+        "vers": "COMP028",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      },
+      {
+        "de": "OFF030",
+        "vers": "COMP002",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF030",
+        "vers": "COMP006",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF030",
+        "vers": "COMP007",
+        "proprietes": {
+          "niveauRequis": "Débutant"
+        }
+      },
+      {
+        "de": "OFF030",
+        "vers": "COMP010",
+        "proprietes": {
+          "niveauRequis": "Intermédiaire"
+        }
+      },
+      {
+        "de": "OFF030",
+        "vers": "COMP049",
+        "proprietes": {
+          "niveauRequis": "Avancé"
+        }
+      }
+    ],
+    "EXERCE": [
+      {
+        "de": "CAND001",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND001",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND002",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND003",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND004",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND005",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND006",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND007",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND008",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND009",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND010",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND011",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND012",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND013",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND014",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND015",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND016",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND017",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND018",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND019",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND020",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND021",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND022",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND023",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND024",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND025",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND026",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND027",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND028",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND029",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND030",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND031",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND032",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND033",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND033",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND034",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND035",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND036",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND037",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND038",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND039",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND040",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND041",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND042",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND043",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND044",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND045",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND046",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND046",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND047",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND048",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND049",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND050",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND051",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND052",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND053",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND054",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND055",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND056",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND057",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND058",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND059",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND060",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND061",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND062",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND063",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND064",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND065",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND066",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND067",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND068",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND069",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND070",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND071",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND072",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND073",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND074",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND075",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "MET008",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND076",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND077",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND078",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND079",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND080",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND081",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND082",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND083",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND084",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND085",
+        "vers": "MET005",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND086",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND087",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND088",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND089",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET007",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND090",
+        "vers": "MET010",
+        "proprietes": {
+          "score": 1
+        }
+      },
+      {
+        "de": "CAND091",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND092",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 4
+        }
+      },
+      {
+        "de": "CAND093",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND094",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND095",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "MET003",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND096",
+        "vers": "MET004",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND097",
+        "vers": "MET006",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND098",
+        "vers": "MET009",
+        "proprietes": {
+          "score": 2
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "MET001",
+        "proprietes": {
+          "score": 3
+        }
+      },
+      {
+        "de": "CAND099",
+        "vers": "MET002",
+        "proprietes": {
+          "score": 3
+        }
+      }
+    ],
+    "CONCERNE": [
+      {
+        "de": "OFF001",
+        "vers": "MET001",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF002",
+        "vers": "MET003",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF003",
+        "vers": "MET010",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF004",
+        "vers": "MET009",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF005",
+        "vers": "MET001",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF006",
+        "vers": "MET009",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF007",
+        "vers": "MET002",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF008",
+        "vers": "MET002",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF009",
+        "vers": "MET001",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF010",
+        "vers": "MET003",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF011",
+        "vers": "MET006",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF012",
+        "vers": "MET005",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF013",
+        "vers": "MET003",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF014",
+        "vers": "MET002",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF015",
+        "vers": "MET007",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF016",
+        "vers": "MET007",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF017",
+        "vers": "MET004",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF018",
+        "vers": "MET007",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF019",
+        "vers": "MET004",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF020",
+        "vers": "MET004",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF021",
+        "vers": "MET004",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF022",
+        "vers": "MET003",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF023",
+        "vers": "MET008",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF024",
+        "vers": "MET001",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF025",
+        "vers": "MET008",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF026",
+        "vers": "MET002",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF027",
+        "vers": "MET009",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF028",
+        "vers": "MET007",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF029",
+        "vers": "MET005",
+        "proprietes": {}
+      },
+      {
+        "de": "OFF030",
+        "vers": "MET003",
+        "proprietes": {}
+      }
+    ]
+  }
+}

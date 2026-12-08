@@ -1,0 +1,67 @@
+# ==========================================
+# Environnement Python
+# ==========================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# ==========================================
+# Secrets et identifiants (ne jamais versionner)
+# ==========================================
+.env
+.env.*
+!.env.example
+!.env.test.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*credentials*.json
+*secret*.json
+
+# ==========================================
+# Logs et processus
+# ==========================================
+*.log
+*.pid
+
+# ==========================================
+# Fichiers temporaires et sauvegardes
+# ==========================================
+*.save
+*.bak
+*.tmp
+*.orig
+*_backup.py
+*~
+*.swp
+*.swo
+.#*
+
+# ==========================================
+# Outils, caches et systèmes
+# ==========================================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Configuration locale d'éditeurs et d'agents
+# ==========================================
+# .vscode/ ne contient qu'une recommandation d'extension personnelle.
+.vscode/
+.idea/
+# .agents/ : configuration locale d'agent ; lien symbolique vers .venv,
+# qui serait cassé dans un clone du dépôt.
+.agents/

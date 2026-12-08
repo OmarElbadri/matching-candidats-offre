@@ -1,0 +1,1723 @@
+[
+    {
+        "idCandidat": "CAND001",
+        "nom": "Benali",
+        "prenom": "Adam",
+        "email": "adam.benali@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 0,
+        "niveauEtude": "Licence",
+        "competences": [
+            "PostgreSQL",
+            "Power BI",
+            "MongoDB"
+        ]
+    },
+    {
+        "idCandidat": "CAND002",
+        "nom": "Bouzid",
+        "prenom": "Rania",
+        "email": "rania.bouzid@example.com",
+        "ville": "Fes",
+        "anneesExperience": 10,
+        "niveauEtude": "Bac",
+        "competences": [
+            "SQL",
+            "Analyse de données",
+            "Scikit-learn",
+            "C",
+            "Modélisation de bases de données"
+        ]
+    },
+    {
+        "idCandidat": "CAND003",
+        "nom": "Benali",
+        "prenom": "Rachid",
+        "email": "rachid.benali@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 0,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Sécurité réseau",
+            "Modélisation de bases de données",
+            "AWS"
+        ]
+    },
+    {
+        "idCandidat": "CAND004",
+        "nom": "Chraibi",
+        "prenom": "Sara",
+        "email": "sara.chraibi@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 9,
+        "niveauEtude": "Master",
+        "competences": [
+            "C#",
+            "Matplotlib",
+            "Cryptographie",
+            "JavaScript",
+            "GitHub"
+        ]
+    },
+    {
+        "idCandidat": "CAND005",
+        "nom": "Kadiri",
+        "prenom": "Dounia",
+        "email": "dounia.kadiri@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 10,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "JavaScript",
+            "PostgreSQL",
+            "Cisco",
+            "Neo4j",
+            "OWASP",
+            "Administration de bases de données",
+            "GitHub"
+        ]
+    },
+    {
+        "idCandidat": "CAND006",
+        "nom": "Bouzid",
+        "prenom": "Abderrahim",
+        "email": "abderrahim.bouzid@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 8,
+        "niveauEtude": "Master",
+        "competences": [
+            "HTML",
+            "CSS",
+            "DHCP",
+            "Git",
+            "MongoDB",
+            "Cryptographie",
+            "Linux",
+            "Python",
+            "Gestion des vulnérabilités",
+            "Machine Learning"
+        ]
+    },
+    {
+        "idCandidat": "CAND007",
+        "nom": "El Khayat",
+        "prenom": "Nour",
+        "email": "nour.elkhayat@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 2,
+        "niveauEtude": "Master",
+        "competences": [
+            "Scikit-learn",
+            "Python",
+            "MySQL",
+            "HTML",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND008",
+        "nom": "Daoudi",
+        "prenom": "Hajar",
+        "email": "hajar.daoudi@example.com",
+        "ville": "Fes",
+        "anneesExperience": 2,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Windows Server",
+            "Power BI",
+            "Node.js",
+            "Sécurité réseau",
+            "Bash",
+            "C++",
+            "C#"
+        ]
+    },
+    {
+        "idCandidat": "CAND009",
+        "nom": "Saidi",
+        "prenom": "Fouad",
+        "email": "fouad.saidi@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 0,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Pentesting",
+            "C#",
+            "Scikit-learn",
+            "PostgreSQL",
+            "DHCP",
+            "JavaScript",
+            "MySQL",
+            "HTML",
+            "DNS",
+            "Virtualisation"
+        ]
+    },
+    {
+        "idCandidat": "CAND010",
+        "nom": "Tazi",
+        "prenom": "Imane",
+        "email": "imane.tazi@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 6,
+        "niveauEtude": "Master",
+        "competences": [
+            "AWS",
+            "C#",
+            "SQL",
+            "Modélisation de bases de données",
+            "PostgreSQL",
+            "NumPy"
+        ]
+    },
+    {
+        "idCandidat": "CAND011",
+        "nom": "Belhaj",
+        "prenom": "Reda",
+        "email": "reda.belhaj@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 9,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Pandas",
+            "FastAPI",
+            "Docker",
+            "CI/CD",
+            "Azure",
+            "Windows Server",
+            "Pentesting"
+        ]
+    },
+    {
+        "idCandidat": "CAND012",
+        "nom": "Slaoui",
+        "prenom": "Fouad",
+        "email": "fouad.slaoui@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 8,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Git",
+            "CI/CD",
+            "HTML",
+            "Docker",
+            "Analyse de données",
+            "UML",
+            "Machine Learning",
+            "PHP",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND013",
+        "nom": "Saidi",
+        "prenom": "Asmae",
+        "email": "asmae.saidi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 4,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Node.js",
+            "JavaScript",
+            "OWASP",
+            "React",
+            "Virtualisation",
+            "Tableau",
+            "C#",
+            "NumPy"
+        ]
+    },
+    {
+        "idCandidat": "CAND014",
+        "nom": "Abkari",
+        "prenom": "Samir",
+        "email": "samir.abkari@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 7,
+        "niveauEtude": "Master",
+        "competences": [
+            "PostgreSQL",
+            "CSS",
+            "Python",
+            "Node.js",
+            "Redis",
+            "HTML"
+        ]
+    },
+    {
+        "idCandidat": "CAND015",
+        "nom": "Idrissi",
+        "prenom": "Mehdi",
+        "email": "mehdi.idrissi@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 2,
+        "niveauEtude": "Master",
+        "competences": [
+            "Pentesting",
+            "MySQL",
+            "C#",
+            "C++",
+            "Cryptographie",
+            "Administration de bases de données",
+            "C",
+            "Matplotlib",
+            "OWASP"
+        ]
+    },
+    {
+        "idCandidat": "CAND016",
+        "nom": "Mouline",
+        "prenom": "Badr",
+        "email": "badr.mouline@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "OWASP",
+            "PHP",
+            "Java"
+        ]
+    },
+    {
+        "idCandidat": "CAND017",
+        "nom": "Abkari",
+        "prenom": "Youssef",
+        "email": "youssef.abkari@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 9,
+        "niveauEtude": "Master",
+        "competences": [
+            "SQL",
+            "NumPy",
+            "Matplotlib",
+            "Neo4j",
+            "Virtualisation",
+            "Gestion des vulnérabilités"
+        ]
+    },
+    {
+        "idCandidat": "CAND018",
+        "nom": "Lahlou",
+        "prenom": "Oumaima",
+        "email": "oumaima.lahlou@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Pandas",
+            "Python",
+            "TCP/IP",
+            "Virtualisation",
+            "Matplotlib",
+            "Docker"
+        ]
+    },
+    {
+        "idCandidat": "CAND019",
+        "nom": "Cherkaoui",
+        "prenom": "Omar",
+        "email": "omar.cherkaoui@example.com",
+        "ville": "Fes",
+        "anneesExperience": 0,
+        "niveauEtude": "Bac",
+        "competences": [
+            "JavaScript",
+            "API REST",
+            "SQL",
+            "Redis",
+            "NumPy",
+            "Cryptographie",
+            "Power BI",
+            "MySQL",
+            "Analyse de données",
+            "HTML"
+        ]
+    },
+    {
+        "idCandidat": "CAND020",
+        "nom": "Benkirane",
+        "prenom": "Rachid",
+        "email": "rachid.benkirane@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 2,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Cryptographie",
+            "NumPy",
+            "C",
+            "C++"
+        ]
+    },
+    {
+        "idCandidat": "CAND021",
+        "nom": "El Khayat",
+        "prenom": "Youssef",
+        "email": "youssef.elkhayat@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 10,
+        "niveauEtude": "Master",
+        "competences": [
+            "Pandas",
+            "Kubernetes",
+            "DHCP",
+            "PHP",
+            "Pentesting",
+            "Machine Learning",
+            "Power BI",
+            "Cisco"
+        ]
+    },
+    {
+        "idCandidat": "CAND022",
+        "nom": "Benjelloun",
+        "prenom": "Marwa",
+        "email": "marwa.benjelloun@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 4,
+        "niveauEtude": "Bac",
+        "competences": [
+            "HTML",
+            "Linux",
+            "UML",
+            "Tableau"
+        ]
+    },
+    {
+        "idCandidat": "CAND023",
+        "nom": "Benali",
+        "prenom": "Mouad",
+        "email": "mouad.benali@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 10,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Tableau",
+            "Redis",
+            "Pentesting",
+            "Machine Learning",
+            "CI/CD",
+            "Java",
+            "HTML",
+            "Scikit-learn"
+        ]
+    },
+    {
+        "idCandidat": "CAND024",
+        "nom": "Zniber",
+        "prenom": "Ayoub",
+        "email": "ayoub.zniber@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "DHCP",
+            "Python",
+            "C++"
+        ]
+    },
+    {
+        "idCandidat": "CAND025",
+        "nom": "Alaoui",
+        "prenom": "Mouad",
+        "email": "mouad.alaoui@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 2,
+        "niveauEtude": "Master",
+        "competences": [
+            "Azure",
+            "Pandas",
+            "MySQL",
+            "Redis",
+            "Cisco",
+            "Git",
+            "Gestion des vulnérabilités"
+        ]
+    },
+    {
+        "idCandidat": "CAND026",
+        "nom": "Naji",
+        "prenom": "Khadija",
+        "email": "khadija.naji@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 10,
+        "niveauEtude": "Bac",
+        "competences": [
+            "MongoDB",
+            "Neo4j",
+            "C#",
+            "C++",
+            "Kubernetes",
+            "CSS"
+        ]
+    },
+    {
+        "idCandidat": "CAND027",
+        "nom": "Benkirane",
+        "prenom": "Mounir",
+        "email": "mounir.benkirane@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 0,
+        "niveauEtude": "Licence",
+        "competences": [
+            "DHCP",
+            "Kubernetes",
+            "Windows Server",
+            "Azure",
+            "Cisco"
+        ]
+    },
+    {
+        "idCandidat": "CAND028",
+        "nom": "Chraibi",
+        "prenom": "Imane",
+        "email": "imane.chraibi@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 4,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Docker",
+            "Pentesting",
+            "OWASP",
+            "Power BI",
+            "Gestion des vulnérabilités"
+        ]
+    },
+    {
+        "idCandidat": "CAND029",
+        "nom": "Kabbaj",
+        "prenom": "Khadija",
+        "email": "khadija.kabbaj@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 2,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Matplotlib",
+            "C++",
+            "Scikit-learn",
+            "Gestion des vulnérabilités",
+            "Analyse de données"
+        ]
+    },
+    {
+        "idCandidat": "CAND030",
+        "nom": "Saidi",
+        "prenom": "Khadija",
+        "email": "khadija.saidi@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 7,
+        "niveauEtude": "Licence",
+        "competences": [
+            "HTML",
+            "Bash",
+            "Virtualisation",
+            "NumPy"
+        ]
+    },
+    {
+        "idCandidat": "CAND031",
+        "nom": "Mouline",
+        "prenom": "Karim",
+        "email": "karim.mouline@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 1,
+        "niveauEtude": "Master",
+        "competences": [
+            "HTML",
+            "React",
+            "Redis",
+            "Pandas",
+            "MySQL",
+            "NumPy"
+        ]
+    },
+    {
+        "idCandidat": "CAND032",
+        "nom": "Khalil",
+        "prenom": "Abdelilah",
+        "email": "abdelilah.khalil@example.com",
+        "ville": "Fes",
+        "anneesExperience": 5,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Modélisation de bases de données",
+            "API REST",
+            "DHCP",
+            "HTML",
+            "AWS",
+            "NumPy",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND033",
+        "nom": "Mokhtari",
+        "prenom": "Marwa",
+        "email": "marwa.mokhtari@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 7,
+        "niveauEtude": "Master",
+        "competences": [
+            "React",
+            "Virtualisation",
+            "Windows Server"
+        ]
+    },
+    {
+        "idCandidat": "CAND034",
+        "nom": "Ouazzani",
+        "prenom": "Karim",
+        "email": "karim.ouazzani@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 9,
+        "niveauEtude": "Master",
+        "competences": [
+            "OWASP",
+            "Analyse de données",
+            "HTML"
+        ]
+    },
+    {
+        "idCandidat": "CAND035",
+        "nom": "Fassi",
+        "prenom": "Nabil",
+        "email": "nabil.fassi@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 1,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Machine Learning",
+            "Sécurité réseau",
+            "GitHub",
+            "FastAPI",
+            "Bash",
+            "MongoDB",
+            "React"
+        ]
+    },
+    {
+        "idCandidat": "CAND036",
+        "nom": "Saidi",
+        "prenom": "Anas",
+        "email": "anas.saidi@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 2,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Cryptographie",
+            "PHP",
+            "Modélisation de bases de données",
+            "PostgreSQL",
+            "CSS",
+            "Virtualisation"
+        ]
+    },
+    {
+        "idCandidat": "CAND037",
+        "nom": "Saidi",
+        "prenom": "Rania",
+        "email": "rania.saidi@example.com",
+        "ville": "Fes",
+        "anneesExperience": 4,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Cisco",
+            "Cryptographie",
+            "NumPy",
+            "Python",
+            "Virtualisation"
+        ]
+    },
+    {
+        "idCandidat": "CAND038",
+        "nom": "Jebli",
+        "prenom": "Oumaima",
+        "email": "oumaima.jebli@example.com",
+        "ville": "Fes",
+        "anneesExperience": 5,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "React",
+            "Pandas",
+            "MySQL",
+            "Power BI",
+            "Machine Learning",
+            "CSS",
+            "SQL",
+            "Bash",
+            "C#"
+        ]
+    },
+    {
+        "idCandidat": "CAND039",
+        "nom": "Ouazzani",
+        "prenom": "Anas",
+        "email": "anas.ouazzani@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 1,
+        "niveauEtude": "Licence",
+        "competences": [
+            "API REST",
+            "PHP",
+            "Redis",
+            "C#"
+        ]
+    },
+    {
+        "idCandidat": "CAND040",
+        "nom": "Chraibi",
+        "prenom": "Zineb",
+        "email": "zineb.chraibi@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "DHCP",
+            "Python",
+            "Azure",
+            "Bash"
+        ]
+    },
+    {
+        "idCandidat": "CAND041",
+        "nom": "El Amrani",
+        "prenom": "Khadija",
+        "email": "khadija.elamrani@example.com",
+        "ville": "Fes",
+        "anneesExperience": 10,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Administration de bases de données",
+            "CSS",
+            "Power BI",
+            "Linux",
+            "Azure",
+            "Windows Server",
+            "Analyse de données",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND042",
+        "nom": "Bouzid",
+        "prenom": "Dounia",
+        "email": "dounia.bouzid@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "C++",
+            "TCP/IP",
+            "MongoDB",
+            "SQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND043",
+        "nom": "Tahiri",
+        "prenom": "Zakaria",
+        "email": "zakaria.tahiri@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 4,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "SQL",
+            "Neo4j",
+            "Matplotlib",
+            "UML"
+        ]
+    },
+    {
+        "idCandidat": "CAND044",
+        "nom": "Ait Lahcen",
+        "prenom": "Youssef",
+        "email": "youssef.aitlahcen@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 5,
+        "niveauEtude": "Bac",
+        "competences": [
+            "SQL",
+            "Virtualisation",
+            "CSS",
+            "Windows Server",
+            "Cisco"
+        ]
+    },
+    {
+        "idCandidat": "CAND045",
+        "nom": "Fassi",
+        "prenom": "Mouad",
+        "email": "mouad.fassi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 1,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Neo4j",
+            "Redis",
+            "Analyse de données",
+            "Azure"
+        ]
+    },
+    {
+        "idCandidat": "CAND046",
+        "nom": "Daoudi",
+        "prenom": "Asmae",
+        "email": "asmae.daoudi@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Neo4j",
+            "Modélisation de bases de données",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND047",
+        "nom": "Haddad",
+        "prenom": "Dounia",
+        "email": "dounia.haddad@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 3,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Administration de bases de données",
+            "Java",
+            "DHCP",
+            "Tableau",
+            "C++",
+            "Bash",
+            "Power BI",
+            "SQL",
+            "Redis",
+            "Analyse de données"
+        ]
+    },
+    {
+        "idCandidat": "CAND048",
+        "nom": "Fassi",
+        "prenom": "Chaimae",
+        "email": "chaimae.fassi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 3,
+        "niveauEtude": "Licence",
+        "competences": [
+            "C++",
+            "Neo4j",
+            "DHCP",
+            "Windows Server",
+            "Virtualisation",
+            "C#",
+            "MongoDB",
+            "Cryptographie",
+            "Pentesting"
+        ]
+    },
+    {
+        "idCandidat": "CAND049",
+        "nom": "Bennani",
+        "prenom": "Youssef",
+        "email": "youssef.bennani@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "Linux",
+            "SQL",
+            "Python",
+            "CSS",
+            "Analyse de données",
+            "Azure",
+            "Gestion des vulnérabilités",
+            "GitHub",
+            "API REST",
+            "Machine Learning"
+        ]
+    },
+    {
+        "idCandidat": "CAND050",
+        "nom": "Lahlou",
+        "prenom": "Meryem",
+        "email": "meryem.lahlou@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 0,
+        "niveauEtude": "Bac",
+        "competences": [
+            "C++",
+            "Python",
+            "Kubernetes",
+            "React"
+        ]
+    },
+    {
+        "idCandidat": "CAND051",
+        "nom": "Chraibi",
+        "prenom": "Ikram",
+        "email": "ikram.chraibi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 7,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Docker",
+            "API REST",
+            "Python",
+            "Azure",
+            "Cisco",
+            "PostgreSQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND052",
+        "nom": "Kadiri",
+        "prenom": "Reda",
+        "email": "reda.kadiri@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "React",
+            "DNS",
+            "API REST",
+            "Linux",
+            "Cisco",
+            "Gestion des vulnérabilités",
+            "Cryptographie",
+            "MySQL",
+            "AWS"
+        ]
+    },
+    {
+        "idCandidat": "CAND053",
+        "nom": "Cherkaoui",
+        "prenom": "Hicham",
+        "email": "hicham.cherkaoui@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 0,
+        "niveauEtude": "Licence",
+        "competences": [
+            "AWS",
+            "Cisco",
+            "Linux"
+        ]
+    },
+    {
+        "idCandidat": "CAND054",
+        "nom": "Alami",
+        "prenom": "Said",
+        "email": "said.alami@example.com",
+        "ville": "Fes",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "CI/CD",
+            "Cisco",
+            "PHP",
+            "Bash",
+            "Git",
+            "Java",
+            "Tableau",
+            "NumPy",
+            "Linux",
+            "Neo4j"
+        ]
+    },
+    {
+        "idCandidat": "CAND055",
+        "nom": "Benjelloun",
+        "prenom": "Asmae",
+        "email": "asmae.benjelloun@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 3,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Pentesting",
+            "Cryptographie",
+            "GitHub",
+            "PostgreSQL",
+            "AWS",
+            "Bash",
+            "FastAPI",
+            "CI/CD",
+            "DHCP",
+            "NumPy"
+        ]
+    },
+    {
+        "idCandidat": "CAND056",
+        "nom": "Idrissi",
+        "prenom": "Mounir",
+        "email": "mounir.idrissi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 10,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "React",
+            "Kubernetes",
+            "Java",
+            "Modélisation de bases de données",
+            "Power BI",
+            "C"
+        ]
+    },
+    {
+        "idCandidat": "CAND057",
+        "nom": "Mouline",
+        "prenom": "Hajar",
+        "email": "hajar.mouline@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 8,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Virtualisation",
+            "Cisco",
+            "React"
+        ]
+    },
+    {
+        "idCandidat": "CAND058",
+        "nom": "Jebli",
+        "prenom": "Mounir",
+        "email": "mounir.jebli@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 4,
+        "niveauEtude": "Master",
+        "competences": [
+            "Docker",
+            "AWS",
+            "FastAPI",
+            "Bash",
+            "PostgreSQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND059",
+        "nom": "Lahlou",
+        "prenom": "Zakaria",
+        "email": "zakaria.lahlou@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 0,
+        "niveauEtude": "Master",
+        "competences": [
+            "Python",
+            "CSS",
+            "UML",
+            "OWASP",
+            "Windows Server"
+        ]
+    },
+    {
+        "idCandidat": "CAND060",
+        "nom": "El Khayat",
+        "prenom": "Adam",
+        "email": "adam.elkhayat@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 5,
+        "niveauEtude": "Master",
+        "competences": [
+            "Matplotlib",
+            "Bash",
+            "Kubernetes",
+            "OWASP",
+            "Virtualisation"
+        ]
+    },
+    {
+        "idCandidat": "CAND061",
+        "nom": "El Amrani",
+        "prenom": "Khalid",
+        "email": "khalid.elamrani@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 2,
+        "niveauEtude": "Licence",
+        "competences": [
+            "MongoDB",
+            "Redis",
+            "JavaScript",
+            "GitHub"
+        ]
+    },
+    {
+        "idCandidat": "CAND062",
+        "nom": "Benkirane",
+        "prenom": "Zakaria",
+        "email": "zakaria.benkirane@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 3,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Bash",
+            "Docker",
+            "C++",
+            "OWASP",
+            "Tableau",
+            "CI/CD",
+            "Azure",
+            "Cisco",
+            "Power BI",
+            "Kubernetes"
+        ]
+    },
+    {
+        "idCandidat": "CAND063",
+        "nom": "Tahiri",
+        "prenom": "Mounir",
+        "email": "mounir.tahiri@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 7,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Tableau",
+            "Neo4j",
+            "Pandas",
+            "HTML",
+            "Modélisation de bases de données",
+            "PostgreSQL",
+            "C++",
+            "Power BI",
+            "C#"
+        ]
+    },
+    {
+        "idCandidat": "CAND064",
+        "nom": "Belhaj",
+        "prenom": "Taha",
+        "email": "taha.belhaj@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 5,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Git",
+            "Bash",
+            "Windows Server",
+            "C++",
+            "Gestion des vulnérabilités",
+            "Pentesting"
+        ]
+    },
+    {
+        "idCandidat": "CAND065",
+        "nom": "Benali",
+        "prenom": "Zakaria",
+        "email": "zakaria.benali@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "UML",
+            "MongoDB",
+            "React",
+            "FastAPI"
+        ]
+    },
+    {
+        "idCandidat": "CAND066",
+        "nom": "Kadiri",
+        "prenom": "Hamza",
+        "email": "hamza.kadiri@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 9,
+        "niveauEtude": "Master",
+        "competences": [
+            "CSS",
+            "Cisco",
+            "C",
+            "Java"
+        ]
+    },
+    {
+        "idCandidat": "CAND067",
+        "nom": "Jebli",
+        "prenom": "Amine",
+        "email": "amine.jebli@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 3,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Python",
+            "Kubernetes",
+            "React",
+            "C#",
+            "Administration de bases de données",
+            "Windows Server",
+            "Pentesting",
+            "PHP",
+            "Docker"
+        ]
+    },
+    {
+        "idCandidat": "CAND068",
+        "nom": "Idrissi",
+        "prenom": "Oumaima",
+        "email": "oumaima.idrissi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 10,
+        "niveauEtude": "Master",
+        "competences": [
+            "AWS",
+            "CI/CD",
+            "JavaScript"
+        ]
+    },
+    {
+        "idCandidat": "CAND069",
+        "nom": "Berrada",
+        "prenom": "Omar",
+        "email": "omar.berrada@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 2,
+        "niveauEtude": "Master",
+        "competences": [
+            "C++",
+            "UML",
+            "CSS",
+            "AWS",
+            "Gestion des vulnérabilités",
+            "MySQL",
+            "PHP",
+            "Virtualisation"
+        ]
+    },
+    {
+        "idCandidat": "CAND070",
+        "nom": "Zniber",
+        "prenom": "Hicham",
+        "email": "hicham.zniber@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 6,
+        "niveauEtude": "Master",
+        "competences": [
+            "Docker",
+            "Modélisation de bases de données",
+            "React",
+            "PHP",
+            "TCP/IP",
+            "DNS",
+            "Python"
+        ]
+    },
+    {
+        "idCandidat": "CAND071",
+        "nom": "Tazi",
+        "prenom": "Badr",
+        "email": "badr.tazi@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 1,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Azure",
+            "DHCP",
+            "HTML",
+            "PHP",
+            "Scikit-learn"
+        ]
+    },
+    {
+        "idCandidat": "CAND072",
+        "nom": "El Amrani",
+        "prenom": "Anas",
+        "email": "anas.elamrani@example.com",
+        "ville": "Fes",
+        "anneesExperience": 7,
+        "niveauEtude": "Bac",
+        "competences": [
+            "TCP/IP",
+            "JavaScript",
+            "Bash",
+            "Git",
+            "DHCP",
+            "Java",
+            "Administration de bases de données",
+            "Analyse de données"
+        ]
+    },
+    {
+        "idCandidat": "CAND073",
+        "nom": "Haddad",
+        "prenom": "Hamza",
+        "email": "hamza.haddad@example.com",
+        "ville": "Agadir",
+        "anneesExperience": 2,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Sécurité réseau",
+            "Scikit-learn",
+            "Redis",
+            "FastAPI",
+            "GitHub",
+            "HTML",
+            "MongoDB"
+        ]
+    },
+    {
+        "idCandidat": "CAND074",
+        "nom": "Ait Lahcen",
+        "prenom": "Hamza",
+        "email": "hamza.aitlahcen@example.com",
+        "ville": "Fes",
+        "anneesExperience": 5,
+        "niveauEtude": "Licence",
+        "competences": [
+            "OWASP",
+            "GitHub",
+            "Linux"
+        ]
+    },
+    {
+        "idCandidat": "CAND075",
+        "nom": "Bouzid",
+        "prenom": "Ikram",
+        "email": "ikram.bouzid@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 1,
+        "niveauEtude": "Bac",
+        "competences": [
+            "CI/CD",
+            "API REST",
+            "PHP",
+            "Power BI",
+            "Pentesting",
+            "JavaScript",
+            "MySQL",
+            "DNS",
+            "C#",
+            "Linux"
+        ]
+    },
+    {
+        "idCandidat": "CAND076",
+        "nom": "Khalil",
+        "prenom": "Hicham",
+        "email": "hicham.khalil@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 0,
+        "niveauEtude": "Licence",
+        "competences": [
+            "JavaScript",
+            "CSS",
+            "Bash",
+            "DHCP"
+        ]
+    },
+    {
+        "idCandidat": "CAND077",
+        "nom": "Benali",
+        "prenom": "Sara",
+        "email": "sara.benali@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 7,
+        "niveauEtude": "Licence",
+        "competences": [
+            "CSS",
+            "C",
+            "JavaScript",
+            "C++",
+            "Analyse de données",
+            "React",
+            "Power BI",
+            "Node.js",
+            "Gestion des vulnérabilités",
+            "Tableau"
+        ]
+    },
+    {
+        "idCandidat": "CAND078",
+        "nom": "Bennani",
+        "prenom": "Khadija",
+        "email": "khadija.bennani@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 4,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "JavaScript",
+            "Matplotlib",
+            "React",
+            "Power BI",
+            "Kubernetes",
+            "Node.js"
+        ]
+    },
+    {
+        "idCandidat": "CAND079",
+        "nom": "Boulahya",
+        "prenom": "Bilal",
+        "email": "bilal.boulahya@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 5,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Neo4j",
+            "JavaScript",
+            "React",
+            "GitHub",
+            "Cisco",
+            "Administration de bases de données",
+            "DHCP"
+        ]
+    },
+    {
+        "idCandidat": "CAND080",
+        "nom": "Zniber",
+        "prenom": "Imane",
+        "email": "imane.zniber@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 7,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "SQL",
+            "PostgreSQL",
+            "Python",
+            "Kubernetes",
+            "Scikit-learn",
+            "Tableau"
+        ]
+    },
+    {
+        "idCandidat": "CAND081",
+        "nom": "Chraibi",
+        "prenom": "Jamal",
+        "email": "jamal.chraibi@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 3,
+        "niveauEtude": "Licence",
+        "competences": [
+            "React",
+            "DNS",
+            "Java",
+            "Docker"
+        ]
+    },
+    {
+        "idCandidat": "CAND082",
+        "nom": "El Amrani",
+        "prenom": "Ayoub",
+        "email": "ayoub.elamrani@example.com",
+        "ville": "Fes",
+        "anneesExperience": 4,
+        "niveauEtude": "Master",
+        "competences": [
+            "MySQL",
+            "Pentesting",
+            "React",
+            "Redis",
+            "Scikit-learn",
+            "HTML"
+        ]
+    },
+    {
+        "idCandidat": "CAND083",
+        "nom": "Tahiri",
+        "prenom": "Khadija",
+        "email": "khadija.tahiri@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 8,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "JavaScript",
+            "Redis",
+            "DNS",
+            "Tableau",
+            "Modélisation de bases de données",
+            "Cryptographie",
+            "Kubernetes",
+            "React",
+            "GitHub",
+            "MongoDB"
+        ]
+    },
+    {
+        "idCandidat": "CAND084",
+        "nom": "Cherkaoui",
+        "prenom": "Soufiane",
+        "email": "soufiane.cherkaoui@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 10,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Git",
+            "C#",
+            "Modélisation de bases de données",
+            "API REST",
+            "MySQL",
+            "Scikit-learn",
+            "Tableau",
+            "Cisco",
+            "CSS",
+            "Windows Server"
+        ]
+    },
+    {
+        "idCandidat": "CAND085",
+        "nom": "Mouline",
+        "prenom": "Mounir",
+        "email": "mounir.mouline@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 7,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Bash",
+            "DNS",
+            "Analyse de données",
+            "NumPy",
+            "OWASP",
+            "Scikit-learn",
+            "UML",
+            "Pandas"
+        ]
+    },
+    {
+        "idCandidat": "CAND086",
+        "nom": "Tahiri",
+        "prenom": "Youssef",
+        "email": "youssef.tahiri@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 1,
+        "niveauEtude": "Bac",
+        "competences": [
+            "DHCP",
+            "AWS",
+            "Sécurité réseau",
+            "PostgreSQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND087",
+        "nom": "Jebli",
+        "prenom": "Mouad",
+        "email": "mouad.jebli@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 2,
+        "niveauEtude": "Licence",
+        "competences": [
+            "DHCP",
+            "JavaScript",
+            "Power BI",
+            "Pandas",
+            "Kubernetes",
+            "DNS",
+            "Pentesting"
+        ]
+    },
+    {
+        "idCandidat": "CAND088",
+        "nom": "Daoudi",
+        "prenom": "Ayoub",
+        "email": "ayoub.daoudi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 9,
+        "niveauEtude": "Bac",
+        "competences": [
+            "Git",
+            "API REST",
+            "C++",
+            "Bash",
+            "PHP",
+            "CI/CD"
+        ]
+    },
+    {
+        "idCandidat": "CAND089",
+        "nom": "Benjelloun",
+        "prenom": "Mouad",
+        "email": "mouad.benjelloun@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 5,
+        "niveauEtude": "Master",
+        "competences": [
+            "Git",
+            "Bash",
+            "FastAPI",
+            "C++",
+            "Pandas",
+            "MongoDB",
+            "Java"
+        ]
+    },
+    {
+        "idCandidat": "CAND090",
+        "nom": "Naji",
+        "prenom": "Nour",
+        "email": "nour.naji@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 7,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Administration de bases de données",
+            "FastAPI",
+            "CI/CD",
+            "DNS",
+            "Cryptographie",
+            "HTML",
+            "MongoDB"
+        ]
+    },
+    {
+        "idCandidat": "CAND091",
+        "nom": "Amrani",
+        "prenom": "Khalid",
+        "email": "khalid.amrani@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 9,
+        "niveauEtude": "Master",
+        "competences": [
+            "C++",
+            "Bash",
+            "Scikit-learn",
+            "OWASP",
+            "GitHub"
+        ]
+    },
+    {
+        "idCandidat": "CAND092",
+        "nom": "Bouzid",
+        "prenom": "Abderrahim",
+        "email": "abderrahim.bouzid@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 6,
+        "niveauEtude": "Licence",
+        "competences": [
+            "UML",
+            "C",
+            "DNS",
+            "PHP",
+            "API REST",
+            "JavaScript",
+            "Bash",
+            "PostgreSQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND093",
+        "nom": "Kabbaj",
+        "prenom": "Amina",
+        "email": "amina.kabbaj@example.com",
+        "ville": "Casablanca",
+        "anneesExperience": 8,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "OWASP",
+            "Linux",
+            "Power BI",
+            "GitHub"
+        ]
+    },
+    {
+        "idCandidat": "CAND094",
+        "nom": "Rami",
+        "prenom": "Chaimae",
+        "email": "chaimae.rami@example.com",
+        "ville": "Fes",
+        "anneesExperience": 6,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "React",
+            "PostgreSQL",
+            "Windows Server",
+            "Modélisation de bases de données",
+            "SQL"
+        ]
+    },
+    {
+        "idCandidat": "CAND095",
+        "nom": "Belhaj",
+        "prenom": "Mehdi",
+        "email": "mehdi.belhaj@example.com",
+        "ville": "Rabat",
+        "anneesExperience": 0,
+        "niveauEtude": "Licence",
+        "competences": [
+            "Matplotlib",
+            "Bash",
+            "Neo4j",
+            "MongoDB",
+            "Virtualisation",
+            "AWS",
+            "CI/CD",
+            "OWASP",
+            "Tableau",
+            "Analyse de données"
+        ]
+    },
+    {
+        "idCandidat": "CAND096",
+        "nom": "Daoudi",
+        "prenom": "Asmae",
+        "email": "asmae.daoudi@example.com",
+        "ville": "Tanger",
+        "anneesExperience": 3,
+        "niveauEtude": "Master",
+        "competences": [
+            "PostgreSQL",
+            "Redis",
+            "Administration de bases de données",
+            "Matplotlib",
+            "JavaScript",
+            "NumPy",
+            "OWASP",
+            "CI/CD",
+            "React",
+            "Pentesting"
+        ]
+    },
+    {
+        "idCandidat": "CAND097",
+        "nom": "Bouzid",
+        "prenom": "Ayoub",
+        "email": "ayoub.bouzid@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 8,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "FastAPI",
+            "JavaScript",
+            "MySQL",
+            "Linux"
+        ]
+    },
+    {
+        "idCandidat": "CAND098",
+        "nom": "Lamrani",
+        "prenom": "Youssef",
+        "email": "youssef.lamrani@example.com",
+        "ville": "Marrakech",
+        "anneesExperience": 4,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "DNS",
+            "Tableau",
+            "CI/CD",
+            "Git"
+        ]
+    },
+    {
+        "idCandidat": "CAND099",
+        "nom": "Kabbaj",
+        "prenom": "Ilyas",
+        "email": "ilyas.kabbaj@example.com",
+        "ville": "Beni Mellal",
+        "anneesExperience": 5,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Pandas",
+            "Administration de bases de données",
+            "FastAPI",
+            "Gestion des vulnérabilités",
+            "UML",
+            "Bash",
+            "Python",
+            "Git"
+        ]
+    },
+    {
+        "idCandidat": "CAND100",
+        "nom": "CAND100",
+        "prenom": "Candidat",
+        "email": "cand100@example.com",
+        "ville": "Non renseignée",
+        "anneesExperience": 3,
+        "niveauEtude": "Doctorat",
+        "competences": [
+            "Gestion des vulnérabilités",
+            "Modélisation de bases de données",
+            "OWASP"
+        ]
+    }
+]

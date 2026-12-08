@@ -1,0 +1,19 @@
+# Dépendances directes de TalentMatch (Python >= 3.10).
+# Bornes inférieures : versions minimales vérifiées ; bornes supérieures :
+# prochaine version majeure, pour éviter une rupture de compatibilité.
+# Environnement de développement validé : voir README.md.
+
+# API REST (app/main.py) et serveur ASGI (start.sh)
+fastapi>=0.115,<1.0
+uvicorn>=0.30,<1.0
+pydantic>=2.7,<3.0
+
+# Interface web (streamlit_app.py) et appels HTTP vers l'API
+streamlit>=1.50,<2.0
+requests>=2.31,<3.0
+
+# Base de données graphe
+neo4j>=5.20,<7.0
+
+# Chargement du fichier .env (app/config.py)
+python-dotenv>=1.0,<2.0
